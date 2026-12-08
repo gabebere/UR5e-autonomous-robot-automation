@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "maximum_xy_error_m": 0.0012234460954204589,
+  "counts": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "contacts": {
+    "robot_table": 0,
+    "robot_nonselected_block": 0,
+    "robot_self": 0
+  },
+  "warnings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

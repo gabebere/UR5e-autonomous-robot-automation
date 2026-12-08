@@ -1,0 +1,455 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\urlstyle{same}
+\DeclareMathAlphabet{\mathsf}{OT1}{cmss}{m}{n}
+\definecolor{accent}{HTML}{164E63}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={Reliable Robotic Manipulation: Implementation and Evidence},
+ pdfauthor={Gabriel Berezovsky}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.17}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{UR5e | Reliable Robotic Manipulation}}
+\fancyhead[R]{\small Technical report}
+\fancyfoot[L]{\footnotesize Gabriel Berezovsky}
+\fancyfoot[R]{\footnotesize\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\status}[1]{\textbf{\textcolor{accent}{#1}}}
+\begin{document}
+{\LARGE\bfseries Reliable Robotic Manipulation}\\[5pt]
+{\large UR5e control, color sorting, and insertion tests}\\[7pt]
+Gabriel Berezovsky \hfill 8 December 2026
+
+\section*{1\quad Purpose and current result}
+This project uses a UR5e arm and a Robotiq 2F-85 gripper in MuJoCo.
+The project implements motion control, image processing, task logic, and experiment checks.
+MuJoCo computes the physical response.
+
+Two saved circular sorting cases completed the task.
+The cases contain eight and sixteen blocks.
+The insertion test reaches the target depth when the peg is aligned.
+When a load exceeds a threshold, the controller commands an upward retreat.
+The insertion controller does not search for the opening.
+
+\subsection*{Project work and imported components}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}Y@{}}
+\toprule
+Component & Source and function\\
+\midrule
+UR5e and gripper models & Menagerie supplies the geometry, masses, joints, linkage, and actuator settings~\cite{menagerie}.\\
+Physics and sensor values & MuJoCo computes motion, contact, friction, constraints, and sensor values~\cite{mjcf}.\\
+Kinematics and control & Project code computes forward kinematics, the geometric Jacobian, and Cartesian feedback.\\
+Perception and task logic & Project code forms ray-camera images, detects colors, and selects task states.\\
+Experiments and checks & Project code defines the scenes, load stops, result checks, logs, and plots.\\
+\bottomrule
+\end{tabularx}
+
+The project uses standard robotics methods.
+The contribution is their implementation, integration, and evaluation.
+The project does not include a custom physics solver or a custom joint torque controller.
+It does not use a neural network, reinforcement learning, or a language model.
+
+\subsection*{Writing method}
+This report uses ASD-STE100 Simplified Technical English writing principles~\cite{ste}.
+The report uses short sentences and consistent technical nouns.
+The term list in \code{docs/terminology.csv} defines the project vocabulary.
+A complete dictionary and grammar audit is pending.
+This report does not claim certified STE compliance.
+
+\subsection*{How to read this report}
+Pages 2 and 3 explain the mathematics and controller.
+Page 4 gives the sorting method and results.
+Pages 5 and 6 give the insertion method and results.
+Pages 7 and 8 give the limits, next steps, and commands.
+
+\newpage
+\section*{2\quad Technical terms and kinematics}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}Y@{}}
+\toprule
+Term & Meaning in this project\\
+\midrule
+Pose & Position and orientation in a specified coordinate frame.\\
+Tool center point (TCP) & Tool point that the controller uses as its motion reference.\\
+Forward kinematics & Calculation of the tool pose from the joint positions.\\
+Geometric Jacobian & Matrix that maps joint velocity to tool linear and angular velocity.\\
+Wrench & Force and torque about a specified point.\\
+Load stop & State transition after a measured load exceeds a threshold.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Forward kinematics}
+The UR5e has six revolute joints.
+Their angles form the vector $q=[q_1,\ldots,q_6]^\mathsf{T}$ in radians.
+The project multiplies the link transforms from the imported model.
+The result maps the attachment frame $E$ into the world frame $W$:
+\begin{equation}
+{}^WT_E(q)=\begin{bmatrix}R_E(q)&p_E(q)\\0&1\end{bmatrix}.
+\end{equation}
+The code computes this transform with NumPy.
+It does not call the simulator kinematics function for this calculation.
+The geometry still comes from the imported model.
+The calculation is not a calibration of a real robot.
+
+For the tool offset $r_E$, the TCP position is
+\begin{equation}
+p_{\mathrm{TCP}}=p_E+R_Er_E.
+\end{equation}
+The gripper offset is $[0,0,0.1558]^\mathsf{T}$ m.
+The insertion tip offset is $[0,0,0.2058]^\mathsf{T}$ m.
+The circular scene adds a fixed world translation of $[0,0,0.18]^\mathsf{T}$ m.
+This translation changes the position but not the Jacobian.
+
+\subsection*{Geometric Jacobian}
+The instantaneous velocity relation is
+\begin{equation}
+\begin{bmatrix}v\\\omega\end{bmatrix}=J(q)\dot q,\qquad
+J(q)=\begin{bmatrix}J_{v,1}&\cdots&J_{v,6}\\J_{\omega,1}&\cdots&J_{\omega,6}\end{bmatrix}.
+\end{equation}
+Each block column contains three components.
+For joint axis $a_i$ and joint origin $o_i$, expressed in world coordinates,
+\begin{equation}
+J_{v,i}=a_i\times(p_E-o_i),\qquad J_{\omega,i}=a_i.
+\end{equation}
+The linear rows have units m/rad.
+The angular rows have units rad/rad.
+The vector $\omega$ is angular velocity, not Euler-angle derivatives.
+The controller recalculates the Jacobian as the joint positions change.
+
+For $r_W=R_Er_E$, the TCP correction is
+\begin{equation}
+J_{v,\mathrm{TCP}}=J_{v,E}-[r_W]_\times J_\omega.
+\end{equation}
+The matrix $[r_W]_\times$ gives the cross product with $r_W$.
+This correction includes tip motion caused by wrist rotation.
+
+\newpage
+\section*{3\quad Cartesian feedback and joint servos}
+\subsection*{The imported joint position servo}
+The application sends joint position targets.
+The imported position servos produce bounded actuator torques~\cite{mjcf}:
+\begin{equation}
+\tau_i=\operatorname{clip}_{[\tau_{i,\min},\tau_{i,\max}]}
+\left(k_{p,i}(q_{\mathrm{cmd},i}-q_i)-k_{v,i}\dot q_i\right).
+\end{equation}
+The actuator gains and torque limits come from the model.
+The project does not implement the commercial UR5e internal controller.
+
+MuJoCo computes the resulting motion and contact response.
+The dynamics have the general form
+\begin{equation}
+M(q)\ddot q+c(q,\dot q)+g(q)=\tau_{\mathrm{act}}+J_c^\mathsf{T}f_c+\tau_{\mathrm{other}}.
+\end{equation}
+The terms represent inertia, velocity effects, gravity, actuator torque, contact load, and other loads.
+The project does not solve these dynamics independently.
+
+\subsection*{The project Cartesian controller}
+The controller calculates position and orientation errors:
+\begin{equation}
+e_p=p_d-p,\qquad e_R=\operatorname{rotvec}(R_dR^\mathsf{T}).
+\end{equation}
+It requests proportional linear and angular velocities:
+\begin{equation}
+v_d=\operatorname{sat}_{0.08}(3e_p),\qquad
+\omega_d=\operatorname{sat}_{0.3}(3e_R).
+\end{equation}
+The saturation limits are 0.08 m/s and 0.3 rad/s.
+The characteristic length $\ell=0.3$ m sets the relative weight of rotation:
+\begin{equation}
+\widetilde J=\begin{bmatrix}J_{v,\mathrm{TCP}}\\\ell J_\omega\end{bmatrix},\qquad
+\widetilde v=\begin{bmatrix}v_d\\\ell\omega_d\end{bmatrix}.
+\end{equation}
+The damped least-squares solution is
+\begin{equation}
+\dot q^*=\widetilde J^\mathsf{T}
+(\widetilde J\widetilde J^\mathsf{T}+\lambda^2I)^{-1}\widetilde v,\qquad \lambda=0.02.
+\end{equation}
+Damping limits the solution near a singular configuration.
+It can also increase the tracking error.
+It does not make every target reachable.
+
+The controller limits $\|\dot q^*\|_\infty$ to 0.4 rad/s.
+It updates the position target at a nominal interval of 10 ms:
+\begin{equation}
+q_{\mathrm{cmd},k+1}=\operatorname{clip}(q_{\mathrm{cmd},k}+0.01\dot q^*,q_{\min}^*,q_{\max}^*).
+\end{equation}
+The limits combine joint limits, actuator command limits, and a 0.15 rad target lead.
+The target lead is the difference between the requested and measured joint positions.
+
+Gravity, contact, actuator response, and a moving reference can cause tracking error.
+The code does not need an artificial error signal to produce these effects.
+Command limits do not prove limits on actual speed or contact force.
+
+\newpage
+\section*{4\quad Image processing and circular sorting}
+\subsection*{Ray-camera observations}
+The ray camera uses intersections with collision surfaces.
+It returns a color image and an ideal depth image.
+Surface albedo supplies the color values.
+The images have no texture, shadows, or camera noise.
+The camera code keeps the hit identifiers inside the acquisition function.
+The task code receives images and detections.
+
+The circular scene uses a $480\times480$ camera at $[0,0,1.5]^\mathsf{T}$ m.
+The camera looks downward with a $70^\circ$ vertical field of view.
+Pinhole unprojection converts depth pixels into world points.
+Hue thresholds and connected regions identify visible block tops.
+The detector uses the known block size of $36\times36\times40$ mm.
+It does not estimate an arbitrary block orientation.
+
+\subsection*{Task execution}
+The supervisor selects a visible block.
+It approaches, grasps, lifts, moves, releases, and checks the placement.
+Pad forces and finger opening support the grasp check.
+A new camera observation supports the placement check.
+The blocks remain free bodies.
+Contact and friction hold them during a grasp.
+The code does not weld a block to the gripper.
+
+The table radius is 0.78 m.
+The block source ring has a radius near 0.48 m.
+The four destinations have a radius of 0.65 m.
+The block orientation follows the known radial arrangement.
+The prescribed route raises the TCP to $z=0.52$ m and follows sampled circular arcs.
+This route is not a general collision-free planner.
+
+\begin{center}
+\includegraphics[width=.47\linewidth]{figures/circular_initial.png}\hfill
+\includegraphics[width=.47\linewidth]{figures/circular_final.png}\\
+{\footnotesize Left: initial ray-camera image. Right: final color stacks.}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Saved case, seed 0 & Moves & Time (s) & Stacks & Largest XY error (mm)\\
+\midrule
+8 loose blocks & 8 & 404.732 & $4\times2$ & 1.223\\
+16 blocks in mixed pairs & 16 & 770.172 & $4\times4$ & 7.656\\
+\bottomrule
+\end{tabularx}
+Both cases meet the 10 mm XY and 5 mm height criteria.
+Both cases show correct colors, support contact, low motion, and at least 2 s of final stability.
+Recorded unexpected robot contacts, joint-limit violations, and simulator warnings are zero.
+These two cases do not establish a general success rate.
+
+\newpage
+\section*{5\quad Insertion fixture and wrench measurement}
+\subsection*{Geometry and task}
+An 80 g peg is rigidly mounted to the wrist.
+The gripper remains open.
+The peg has a $12\times16$ mm cross-section and a length of 50 mm.
+Four solid walls form a $13\times17$ mm socket opening.
+The clearance is 0.5 mm on each side.
+The opening is an empty collision volume, not a closed convex mesh.
+
+The socket rim is at $z=0.24$ m.
+The controller uses the nominal socket position $[-0.133998,0.491999]^\mathsf{T}$ m.
+Only scene generation and result scoring use the actual socket offset.
+A separate test adds an obstruction at the opening.
+
+The tip approaches 25 mm above the rim.
+The reference then descends at 3 mm/s toward a depth of 15 mm.
+The policy declares DONE after the measured depth exceeds 14 mm for more than 0.5 s.
+\textbf{This result means insertion depth, not bottom seating or a released assembly.}
+
+\subsection*{Force/torque sensor}
+MuJoCo computes the wrench at the peg mounting interface~\cite{mjcf}.
+The sensor includes the peg subtree only.
+It does not include the gripper payload.
+The code rotates the wrench into world axes and compensates for peg gravity:
+\begin{align}
+\widehat f_{\mathrm{ext}}^W&=-(R_{WS}f_{\mathrm{raw}}^S+mg^W),\\
+\widehat\tau_{\mathrm{ext},S}^W&=-(R_{WS}\tau_{\mathrm{raw}}^S+r_{\mathrm{COM}}^W\times mg^W),\\
+r_{\mathrm{COM}}^W&=R_{WS}[0,0,0.1808]^\mathsf{T}\ \mathrm{m}.
+\end{align}
+The rotation $R_{WS}$ maps sensor coordinates into world coordinates.
+The vector $r_{\mathrm{COM}}^W$ locates the peg center of mass from the sensor.
+The signs match the present implementation and static compensation checks.
+Acceleration effects remain in the signal.
+The code does not provide full dynamic compensation.
+
+The torque is about the mount, not the tip.
+A force at the tip produces a moment through its lever arm.
+For the same wrench in one frame,
+\begin{equation}
+\tau_{\mathrm{tip}}=\tau_S-r_{S\rightarrow\mathrm{tip}}\times f.
+\end{equation}
+
+\subsection*{Load-stop logic}
+After a 1 s settling interval, the code monitors three thresholds:
+\[
+|\widehat f_z|>10\ \mathrm{N},\quad
+\|\widehat f_{xy}\|_2>5\ \mathrm{N},\quad
+\|\widehat\tau_S\|_2>0.5\ \mathrm{N\,m}.
+\]
+If a threshold is exceeded, the code commands a 15 mm upward retreat and selects ABORT.
+A 25 s timeout also causes an abort.
+The code does not filter the wrench, search for alignment, or retry insertion.
+Monitoring is inactive during initial settling and terminal states.
+The thresholds initiate action. They do not guarantee force or torque bounds.
+
+\newpage
+\section*{6\quad Insertion results}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Saved condition & Step (ms) & Time (s) & Peak force (N) & Peak torque (Nm)\\
+\midrule
+Centered: depth reached & 1.0 & 15.358 & 0.901 & 0.055\\
+3 mm offset: abort & 1.0 & 10.349 & 6.506 & 0.515\\
+Blocked opening: abort & 1.0 & 10.278 & 5.433 & 0.502\\
+Centered: depth reached & 0.5 & 15.346 & 0.901 & 0.055\\
+3 mm offset: abort & 0.5 & 10.346 & 6.527 & 0.517\\
+\bottomrule
+\end{tabularx}
+The times include approximately 0.5 s of observation after the terminal state.
+The peaks are wrench norms sampled at the physics rate.
+They include startup and acceleration effects.
+They are not peak axial force alone.
+All seven simulator-warning counters are zero in these five records.
+
+\begin{center}
+\includegraphics[width=.91\linewidth,height=.47\textheight,keepaspectratio]{figures/assembly_baseline.png}\\
+{\footnotesize Depth, axial force, and mount torque from the saved 100 Hz traces.}
+\end{center}
+
+The centered trial reaches approximately 15.08 mm depth.
+The offset and blocked trials cause a torque stop before the axial force reaches 10 N.
+The measured torque exceeds the 0.5 Nm threshold before the response takes effect.
+The table reports this overshoot.
+
+The smaller timestep preserves the centered and offset outcomes.
+This check does not prove convergence for all contacts.
+Failure runs end with the tip above the rim and still moving upward.
+They do not show a fully settled retreat pose.
+
+The evaluator checks actual tip position, tilt, joint velocity, obstruction state, warnings, and policy state.
+It does not yet check full peg-corner clearance or released-part support.
+Each listed condition uses one fixed initial configuration.
+
+\newpage
+\section*{7\quad Verification, limits, and next steps}
+\subsection*{Saved verification records}
+The Jacobian experiment contains 103 configurations.
+The largest linear difference from MuJoCo is $7.77\times10^{-16}$ m/rad.
+The largest angular difference is $1.44\times10^{-15}$.
+Central finite differences use a $10^{-6}$ rad step.
+Their largest differences are $2.50\times10^{-10}$ m/rad and $2.82\times10^{-10}$.
+These checks verify agreement with the model geometry, not real-robot calibration.
+
+The circular milestone records 80 passed checks with no failures, errors, or skips.
+That selection did not repeat three long tabletop tests.
+The assembly milestone records four passed assembly tests and six passed Jacobian tests.
+The selections overlap. Do not add them into a claim of 90 unique tests.
+The report uses saved results. A new test run must have a separate record.
+
+\subsection*{Current limits}
+\begin{itemize}
+\item The camera has ideal depth and flat color.
+\item The block size and radial orientation are known.
+\item The routes do not check every robot link and held object.
+\item The insertion peg is fixed to the wrist.
+\item The insertion controller uses position descent and a load stop.
+\item The sensor interface has no delay, dropout, or timestamp model.
+\item The saved examples do not measure a general success rate.
+\item Simulation results do not prove hardware performance or certified safety.
+\end{itemize}
+
+\subsection*{Next controller}
+The planned admittance controller adjusts motion from a measured wrench:
+\begin{equation}
+M_a\dot v+D_av+K_a(x-x_{\mathrm{ref}})=f_{\mathrm{ext}}-f_{\mathrm{target}}.
+\end{equation}
+This equation is a design direction. It is not implemented functionality.
+The joint position servos remain below this control layer.
+
+The next work has six steps:
+\begin{enumerate}
+\item Calibrate the sensor with known wrenches.
+\item Add sensor validity checks and verify the final retreat pose.
+\item Add bounded alignment search and progress-based jam detection.
+\item Compare both controllers under the same conditions.
+\item Add camera pose estimation and a physically grasped peg.
+\item Add obstacle checks for each link and the held part.
+\end{enumerate}
+
+Use separate development and test seeds.
+The proposed first comparison has 20 test seeds, four offset levels, and two controllers.
+This matrix gives 160 trials.
+Report completion, false success, force peaks, retries, timeouts, and duration.
+Do not discard failed trials from the performance summary.
+
+\newpage
+\section*{8\quad Reproduction and project records}
+\subsection*{Recorded environment}
+The saved experiments use Python 3.11.18, MuJoCo 3.17.0, and NumPy 2.4.6.
+The recorded Menagerie revision is
+\begin{center}\code{370c43965323c0944b433b202aac5058b5f907a9}\end{center}
+The project uses Git for source changes.
+The prepared branch contains the report source, PDF, figures, tests, and setup scripts.
+The project repository is on GitHub:
+\href{https://github.com/gabebere/UR5e-autonomous-robot-automation}{UR5e project repository}.
+Use a pull request to review each change.
+
+\subsection*{Run a demonstration}
+Run the commands from the repository root.
+Activate the existing environment first.
+Use ordinary Python for the managed macOS viewer.
+\begin{verbatim}
+conda activate ur5e
+python -m ur5e_portfolio.circular_sorting --viewer \
+    --blocks 16 --seed 0 --speed 2
+python -m ur5e_portfolio.assembly --viewer
+python -m ur5e_portfolio.assembly --viewer --offset-mm 3
+python -m ur5e_portfolio.assembly --blocked \
+    --output results/assembly_blocked
+\end{verbatim}
+Press Space to pause or resume the viewer.
+Close the window to stop the demonstration.
+Viewer speed changes pacing, not the physical timestep.
+A cloud Linux test does not verify the macOS viewer.
+
+\subsection*{File locations}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}Y@{}}
+\toprule
+Function & Repository-relative path\\
+\midrule
+Application code & \code{src/ur5e_portfolio/}\\
+Automated checks & \code{tests/}\\
+Report and figures & \code{docs/}\\
+Technical terms & \code{docs/terminology.csv}\\
+Selected saved results & \code{benchmarks/recorded/}\\
+New run data & \code{results/}, excluded from Git\\
+External models & \code{vendor/}, excluded from Git\\
+\bottomrule
+\end{tabularx}
+Compile the LaTeX source from the \code{docs/} directory.
+Keep the figures beside the source.
+The repository contains selected historical evidence, not every earlier raw trace.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{menagerie} Google DeepMind. \emph{MuJoCo Menagerie}.
+\url{https://github.com/google-deepmind/mujoco_menagerie}.
+The model directories contain their upstream licenses.
+\bibitem{mjcf} MuJoCo. \emph{MJCF XML Reference}.
+\url{https://mujoco.readthedocs.io/en/stable/XMLreference.html}.
+See the position actuator and force/torque sensor sections.
+\bibitem{ste} ASD Simplified Technical English Maintenance Group.
+\emph{ASD-STE100 Simplified Technical English}, Issue 9, 2025.
+\url{https://www.asd-ste100.org/}.
+The project applies writing principles. A complete language audit is pending.
+\end{thebibliography}
+\end{document}

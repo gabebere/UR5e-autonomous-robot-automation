@@ -1,0 +1,11 @@
+test_both_blocks_match_mujoco_at_seeded_and_singular_poses (test_jacobian.JacobianAgainstMuJoCoTests.test_both_blocks_match_mujoco_at_seeded_and_singular_poses) ... ok
+test_first_column_and_last_joint_geometry (test_jacobian.JacobianMathTests.test_first_column_and_last_joint_geometry) ... ok
+test_halving_step_reduces_linearization_error_quadratically (test_jacobian.JacobianMathTests.test_halving_step_reduces_linearization_error_quadratically) ... ok
+test_invalid_inputs_are_rejected (test_jacobian.JacobianMathTests.test_invalid_inputs_are_rejected) ... ok
+test_matches_central_differences_in_world_axes (test_jacobian.JacobianMathTests.test_matches_central_differences_in_world_axes) ... ok
+test_singular_and_regular_configurations (test_jacobian.JacobianMathTests.test_singular_and_regular_configurations) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.368s
+
+OK
