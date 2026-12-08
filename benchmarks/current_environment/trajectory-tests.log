@@ -1,0 +1,9 @@
+test_boundary_conditions_and_endpoint_holds (test_trajectory.QuinticTrajectoryTests.test_boundary_conditions_and_endpoint_holds) ... ok
+test_derivatives_against_central_differences (test_trajectory.QuinticTrajectoryTests.test_derivatives_against_central_differences) ... ok
+test_duration_scaling_and_no_overshoot (test_trajectory.QuinticTrajectoryTests.test_duration_scaling_and_no_overshoot) ... ok
+test_invalid_inputs (test_trajectory.QuinticTrajectoryTests.test_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.026s
+
+OK
