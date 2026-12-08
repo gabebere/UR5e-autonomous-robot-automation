@@ -1,0 +1,6474 @@
+{
+  "report_date": "2026-12-07",
+  "basis": "Existing saved experiment records; no new simulation benchmark run for report",
+  "records": {
+    "results/jacobian/summary.json": {
+      "experiment": "world geometric Jacobian; linear then angular velocity",
+      "seed": 42,
+      "random_samples": 100,
+      "total_cases": 103,
+      "fd_step_rad": 1e-06,
+      "fd_absolute_tolerance": 1e-08,
+      "mujoco_absolute_tolerance": 1e-12,
+      "row_units": [
+        "m/rad",
+        "m/rad",
+        "m/rad",
+        "rad/rad",
+        "rad/rad",
+        "rad/rad"
+      ],
+      "passed": true,
+      "max_errors": {
+        "mujoco_linear_max_abs_m_per_rad": 7.771561172376096e-16,
+        "mujoco_angular_max_abs": 1.4432899320127035e-15,
+        "fd_linear_max_abs_m_per_rad": 2.5004887049817626e-10,
+        "fd_angular_max_abs": 2.819073863236099e-10
+      },
+      "home_jacobian": [
+        [
+          -0.49199929841248213,
+          1.19379300788802e-06,
+          -3.6731916110532374e-07,
+          -3.6731916110532374e-07,
+          -0.09999999999865072,
+          -2.7716876797851233e-17
+        ],
+        [
+          -0.13399782546605976,
+          0.3250003673167999,
+          -0.09999963267746576,
+          -0.09999963267746576,
+          3.673218595949482e-07,
+          -1.294658096142676e-17
+        ],
+        [
+          0.0,
+          -0.49199880620766656,
+          -0.4920003673198356,
+          -0.10000036731983569,
+          -3.673205103423068e-07,
+          -1.4936567534138379e-22
+        ],
+        [
+          0.0,
+          -0.9999999999932537,
+          -0.9999999999932537,
+          -0.9999999999932537,
+          3.6732051035137503e-06,
+          3.673218595827019e-06
+        ],
+        [
+          0.0,
+          3.673205103538531e-06,
+          3.673205103538531e-06,
+          3.673205103538531e-06,
+          0.9999999999865073,
+          3.6731916111528174e-06
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          3.6732051036381104e-06,
+          -0.9999999999865073
+        ]
+      ],
+      "single_joint_example_qdot_rad_s": [
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "single_joint_example_velocity_world": [
+        -0.04919992984124821,
+        -0.013399782546605976,
+        0.0,
+        0.0,
+        0.0,
+        0.1
+      ],
+      "small_step_examples": [
+        {
+          "dt_s": 0.1,
+          "actual_displacement_m": [
+            -0.004913211149210728,
+            -0.0013645556817229454,
+            0.0
+          ],
+          "predicted_displacement_m": [
+            -0.004919992984124821,
+            -0.0013399782546605976,
+            0.0
+          ],
+          "linearization_error_m": 2.5495944889472948e-05
+        },
+        {
+          "dt_s": 0.01,
+          "actual_displacement_m": [
+            -0.0004919322175054863,
+            -0.00013424380276177983,
+            0.0
+          ],
+          "predicted_displacement_m": [
+            -0.0004919992984124821,
+            -0.00013399782546605978,
+            0.0
+          ],
+          "linearization_error_m": 2.5496015001001835e-07
+        },
+        {
+          "dt_s": 0.001,
+          "actual_displacement_m": [
+            -4.919925977017736e-05,
+            -1.3402242520721419e-05,
+            0.0
+          ],
+          "predicted_displacement_m": [
+            -4.9199929841248216e-05,
+            -1.3399782546605978e-05,
+            0.0
+          ],
+          "linearization_error_m": 2.549601515656611e-09
+        }
+      ],
+      "rank_examples": {
+        "zero": {
+          "singular_values_scaled": [
+            2.1052336101878986,
+            1.564971943920286,
+            0.6437696650661308,
+            0.5315563900837573,
+            0.07253057134308824,
+            4.779092847448454e-17
+          ],
+          "rank_at_absolute_tolerance_1e-10": 5
+        },
+        "home": {
+          "singular_values_scaled": [
+            1.846882762385783,
+            1.462934369855897,
+            1.0049755763688184,
+            0.4146636801313532,
+            0.327582223922924,
+            0.22223001656419147
+          ],
+          "rank_at_absolute_tolerance_1e-10": 6
+        },
+        "regular": {
+          "singular_values_scaled": [
+            1.9667793059441583,
+            1.4287033095489379,
+            0.7865315043695373,
+            0.5587356662858634,
+            0.35601856971416723,
+            0.12050129446593447
+          ],
+          "rank_at_absolute_tolerance_1e-10": 6
+        }
+      },
+      "svd_characteristic_length_m": 1.0,
+      "versions": {
+        "python": "3.11.18",
+        "numpy": "2.4.6",
+        "mujoco": "3.17.0",
+        "matplotlib": "3.11.2"
+      },
+      "model_revision": "370c43965323c0944b433b202aac5058b5f907a9",
+      "source_revision": null,
+      "sha256": {
+        "src/ur5e_portfolio/jacobian_experiment.py": "503830efbe06682c3e759fd9af0f9b6d21c09442388b1faaa831fb0d327a215d",
+        "src/ur5e_portfolio/kinematics.py": "eeca85798d9222defbf8a7e8111303dc4247d975b2a08fd400a6b5aad31f64b7",
+        "tests/test_jacobian.py": "e5ad3472d5e43aef86292dfe7b2b0cb475ad1a441510ccc107de833ee61a527e",
+        "vendor/mujoco_menagerie/universal_robots_ur5e/scene.xml": "139e7214aa90da401fa8fb4c78f46e1c57f9b1ad849780d5a379da9d047fc339",
+        "vendor/mujoco_menagerie/universal_robots_ur5e/ur5e.xml": "2311486b7d013caa5db76d0abe46b5b235642c7baf3b91fbb7dbd93048774fa5"
+      },
+      "limitations": [
+        "Shared model geometry; not physical robot validation",
+        "Static random configurations may collide",
+        "Jacobian gives instantaneous velocities; finite moves have linearization error",
+        "No IK, trajectory feasibility or dynamic tracking demonstrated"
+      ]
+    },
+    "results/circular_8/summary.json": {
+      "success": true,
+      "failure": null,
+      "state": "SUCCESS",
+      "seed": 0,
+      "blocks": 8,
+      "duration_s": 404.73199999734123,
+      "moves": 8,
+      "counts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": {
+        "robot_table": 0,
+        "robot_nonselected_block": 0,
+        "robot_self": 0
+      },
+      "joint_limit_violation_samples": 0,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum_tcp_radius_m": 0.46919984509739016,
+      "stable_final_s": 2.0009999999526826,
+      "items": [
+        {
+          "index": 0,
+          "color": "yellow",
+          "position_m": [
+            -0.4600881627859603,
+            -0.4603431428475775,
+            0.23958552151494925
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 1,
+          "color": "red",
+          "position_m": [
+            0.45876463159044234,
+            0.4589780908170347,
+            0.19979277726179684
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 2,
+          "color": "blue",
+          "position_m": [
+            0.46060383151880124,
+            -0.4603458582056754,
+            0.23958494393719693
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 3,
+          "color": "yellow",
+          "position_m": [
+            -0.46020205442496465,
+            -0.4604415535871145,
+            0.1997927656723475
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 4,
+          "color": "green",
+          "position_m": [
+            -0.4592847259057343,
+            0.4590704413513444,
+            0.19979277513919605
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 5,
+          "color": "red",
+          "position_m": [
+            0.4593119514548359,
+            0.45953040026531866,
+            0.23958528954722955
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 6,
+          "color": "green",
+          "position_m": [
+            -0.4597859602825861,
+            0.4595672117051823,
+            0.23958533227176335
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 7,
+          "color": "blue",
+          "position_m": [
+            0.45972851762976974,
+            -0.45951259403839717,
+            0.1997927943047732
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        }
+      ],
+      "layout": [
+        {
+          "name": "object",
+          "color": 2,
+          "initial_xy_m": [
+            0.44519871937826994,
+            0.18440734751761306
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": -1.1780972450961724,
+          "rgba": [
+            0.8022679972332344,
+            0.8688489682951995,
+            0.1220504915042133,
+            1.0
+          ]
+        },
+        {
+          "name": "block_1",
+          "color": 0,
+          "initial_xy_m": [
+            0.18378821490406844,
+            0.4437040010257429
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": -0.39269908169872414,
+          "rgba": [
+            0.6508215500510445,
+            0.11561866270765454,
+            0.06010576683144577,
+            1.0
+          ]
+        },
+        {
+          "name": "block_2",
+          "color": 3,
+          "initial_xy_m": [
+            -0.18450868370708204,
+            0.44544336658124517
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 0.39269908169872414,
+          "rgba": [
+            0.07882798535079884,
+            0.14167995936622726,
+            0.7026966861807677,
+            1.0
+          ]
+        },
+        {
+          "name": "block_3",
+          "color": 2,
+          "initial_xy_m": [
+            -0.445475377043409,
+            0.18452194287464818
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 1.1780972450961724,
+          "rgba": [
+            0.7713177250789852,
+            0.7768061663592976,
+            0.16395757629945534,
+            1.0
+          ]
+        },
+        {
+          "name": "block_4",
+          "color": 1,
+          "initial_xy_m": [
+            -0.44084752079511624,
+            -0.18260502205189214
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 1.9634954084936207,
+          "rgba": [
+            0.16605026311157017,
+            0.844156853472275,
+            0.10615811394526094,
+            1.0
+          ]
+        },
+        {
+          "name": "block_5",
+          "color": 0,
+          "initial_xy_m": [
+            -0.1839529833582762,
+            -0.4441017872625419
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 2.7488935718910685,
+          "rgba": [
+            0.944250601632869,
+            0.04781846963785886,
+            0.07034190809274758,
+            1.0
+          ]
+        },
+        {
+          "name": "block_6",
+          "color": 1,
+          "initial_xy_m": [
+            0.1841140705960566,
+            -0.444490686256717
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 3.5342917352885177,
+          "rgba": [
+            0.09327174728155802,
+            0.7666764271937311,
+            0.1151568631289462,
+            1.0
+          ]
+        },
+        {
+          "name": "block_7",
+          "color": 3,
+          "initial_xy_m": [
+            0.44143941438330775,
+            -0.18285019240360315
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 4.319689898685965,
+          "rgba": [
+            0.148165050372481,
+            0.11827374952351799,
+            0.7430725626676867,
+            1.0
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "time_s": 1.3099999999999665,
+          "color": "red",
+          "source_m": [
+            0.18300297459680254,
+            0.44443579544932355,
+            0.19989224457980662
+          ],
+          "destination_m": [
+            0.45961940777125593,
+            0.4596194077712559,
+            0.2
+          ]
+        },
+        {
+          "time_s": 32.40000000001519,
+          "color": "yellow",
+          "source_m": [
+            -0.4444357954493653,
+            0.1830029745967975,
+            0.1998922445797834
+          ],
+          "destination_m": [
+            -0.459619407771256,
+            -0.4596194077712559,
+            0.2
+          ]
+        },
+        {
+          "time_s": 82.97000000003212,
+          "color": "green",
+          "source_m": [
+            -0.440701040865757,
+            -0.18300297459679743,
+            0.19989224457978408
+          ],
+          "destination_m": [
+            -0.4596194077712559,
+            0.45961940777125593,
+            0.2
+          ]
+        },
+        {
+          "time_s": 120.34000000021055,
+          "color": "blue",
+          "source_m": [
+            0.44070104086575723,
+            -0.18300297459679749,
+            0.19989224457978375
+          ],
+          "destination_m": [
+            0.4596194077712558,
+            -0.459619407771256,
+            0.2
+          ]
+        },
+        {
+          "time_s": 177.6500000004842,
+          "color": "green",
+          "source_m": [
+            0.18300297459679749,
+            -0.44443579544936523,
+            0.19989224457978386
+          ],
+          "destination_m": [
+            -0.4596194077712559,
+            0.45961940777125593,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 227.23000000072093,
+          "color": "blue",
+          "source_m": [
+            -0.18300297459679743,
+            0.44443579544936507,
+            0.1998922445797842
+          ],
+          "destination_m": [
+            0.4596194077712558,
+            -0.459619407771256,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 283.51000000020775,
+          "color": "red",
+          "source_m": [
+            -0.18300297459679746,
+            -0.4444357954493652,
+            0.19989224457978386
+          ],
+          "destination_m": [
+            0.45961940777125593,
+            0.4596194077712559,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 346.44099999871963,
+          "color": "yellow",
+          "source_m": [
+            0.4444357954493653,
+            0.1830029745967975,
+            0.19989224457978363
+          ],
+          "destination_m": [
+            -0.459619407771256,
+            -0.4596194077712559,
+            0.24000000000000002
+          ]
+        }
+      ],
+      "events": [
+        {
+          "time_s": 1.0000000000000007,
+          "from_state": "SETTLE",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 1.3099999999999665,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 7.490000000000836,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 11.679999999998966,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 12.889999999998295,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 17.07999999999789,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 22.88000000000498,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 27.000000000010015,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 28.000000000011237,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 32.09000000001591,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 32.40000000001519,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 51.45999999997077,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 55.649999999961004,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 56.859999999958184,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 61.04999999994842,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 73.4599999999867,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 77.58000000000638,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 78.58000000001115,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 82.67000000003068,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 82.97000000003212,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 88.75000000005971,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 92.94000000007972,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 94.14000000008545,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 98.33000000010546,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 110.83000000016514,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 114.95000000018482,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 115.95000000018959,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 120.04000000020912,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 120.34000000021055,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 152.72000000036516,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 156.91000000038517,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 158.1100000003909,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 162.31000000041095,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 168.1400000004388,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 172.26000000045846,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 173.26000000046324,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 177.35000000048277,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 177.6500000004842,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 183.4100000005117,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 187.6000000005317,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 188.80000000053744,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 192.99000000055744,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 218.73000000068035,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 222.3400000006976,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 223.34000000070236,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 226.9300000007195,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 227.23000000072093,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 232.99000000074844,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 237.18000000076844,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 238.38000000077417,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 242.57000000079418,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 274.9900000004092,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 278.60000000032386,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 279.6100000003,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 283.2000000002151,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 283.51000000020775,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 295.89999999991477,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 300.0899999998157,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 301.2999999997871,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 305.489999999688,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 337.9209999989211,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 341.53099999883574,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 342.54099999881186,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 346.13099999872696,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 346.44099999871963,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 352.2009999985834,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 356.39099999848435,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 357.60099999845573,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 361.79099999835665,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 394.21099999759,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 397.82099999750466,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 398.8309999974808,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 402.4209999973959,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 402.73099999738855,
+          "from_state": "OBSERVE",
+          "to_state": "SUCCESS",
+          "counts": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        }
+      ],
+      "observations": [
+        {
+          "time_s": 1.3099999999999665,
+          "detections": [
+            {
+              "color": "blue",
+              "center_m": [
+                -0.1830029745967996,
+                0.4444357954493689,
+                0.19989224457983037
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.18300297459680254,
+                0.44443579544932355,
+                0.19989224457980662
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4444357954493703,
+                0.18300297459681153,
+                0.19989224457975754
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44443579544937,
+                0.18300297459680626,
+                0.19989224457974966
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.4407010408657377,
+                -0.1830029745968063,
+                0.19989224457978497
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4407010408657588,
+                -0.18300297459678427,
+                0.19989224457981816
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.1830029745967944,
+                -0.4444357954493587,
+                0.19989224457982316
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.18300297459680281,
+                -0.4444357954493472,
+                0.1998922445797994
+              ],
+              "pixels": 63
+            }
+          ]
+        },
+        {
+          "time_s": 32.40000000001519,
+          "detections": [
+            {
+              "color": "red",
+              "center_m": [
+                0.45750743649199377,
+                0.45750743649199344,
+                0.19989224457980817
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18300297459679743,
+                0.44443579544936507,
+                0.1998922445797842
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4444357954493653,
+                0.1830029745967975,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44443579544936523,
+                0.18300297459679749,
+                0.19989224457978375
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.44070104086575695,
+                -0.18300297459679743,
+                0.1998922445797843
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4407010408657572,
+                -0.18300297459679749,
+                0.19989224457978375
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.1830029745967975,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978386
+              ],
+              "pixels": 63
+            }
+          ]
+        },
+        {
+          "time_s": 82.97000000003212,
+          "detections": [
+            {
+              "color": "red",
+              "center_m": [
+                0.45750743649199366,
+                0.45750743649199366,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18300297459679743,
+                0.44443579544936507,
+                0.1998922445797843
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.4444357954493653,
+                0.18300297459679749,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.440701040865757,
+                -0.18300297459679743,
+                0.19989224457978408
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.44070104086575723,
+                -0.18300297459679749,
+                0.19989224457978375
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.18300297459679749,
+                -0.4444357954493652,
+                0.19989224457978386
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.46124219107560993,
+                -0.46124219107561104,
+                0.1998922445797833
+              ],
+              "pixels": 66
+            }
+          ]
+        },
+        {
+          "time_s": 120.34000000021055,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45750743649198683,
+                0.4575074364919871,
+                0.1998922445798287
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45750743649199366,
+                0.45750743649199366,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18300297459679743,
+                0.4444357954493651,
+                0.19989224457978408
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.4444357954493652,
+                0.18300297459679746,
+                0.19989224457978386
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.44070104086575723,
+                -0.18300297459679749,
+                0.19989224457978375
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4612421910756018,
+                -0.4612421910756018,
+                0.19989224457978352
+              ],
+              "pixels": 66
+            }
+          ]
+        },
+        {
+          "time_s": 177.6500000004842,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45750743649199366,
+                0.45750743649199366,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45750743649199377,
+                0.45750743649199377,
+                0.19989224457978352
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18300297459679743,
+                0.44443579544936507,
+                0.1998922445797843
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44443579544936523,
+                0.18300297459679749,
+                0.19989224457978375
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978386
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45750743649197756,
+                -0.457507436491978,
+                0.19989224457985424
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4612421910756018,
+                -0.4612421910756018,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            }
+          ]
+        },
+        {
+          "time_s": 227.23000000072093,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4596065751471485,
+                0.4596065744314682,
+                0.23958537196010124
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45750743649199377,
+                0.45750743649199377,
+                0.1998922445797834
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18300297459679743,
+                0.44443579544936507,
+                0.1998922445797842
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44443579544936523,
+                0.18300297459679749,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679749,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45750743649199377,
+                -0.45750743649199377,
+                0.1998922445797834
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4612421910756018,
+                -0.4612421910756018,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            }
+          ]
+        },
+        {
+          "time_s": 283.51000000020775,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45960657644672953,
+                0.45960657571867547,
+                0.23958537301658425
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45750743649199377,
+                0.45750743649199377,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.4444357954493652,
+                0.18300297459679749,
+                0.19989224457978386
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679746,
+                -0.4444357954493652,
+                0.19989224457978386
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4612421910756018,
+                -0.4612421910756018,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960649117226904,
+                -0.45960648430454276,
+                0.2395858088727341
+              ],
+              "pixels": 78
+            }
+          ]
+        },
+        {
+          "time_s": 346.44099999871963,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4596065778706774,
+                0.4596065771285275,
+                0.23958537437363295
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45779695580013224,
+                0.4596064396905504,
+                0.23958575082302372
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.4444357954493653,
+                0.1830029745967975,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4612421910756018,
+                -0.4612421910756018,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4596064877042435,
+                -0.45960648070981325,
+                0.23958582766098094
+              ],
+              "pixels": 78
+            }
+          ]
+        },
+        {
+          "time_s": 402.73099999738855,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4596065791159142,
+                0.459606578360923,
+                0.23958537575262775
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45779695416849125,
+                0.4596064382203796,
+                0.23958575960964681
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45960638933417297,
+                -0.4596064753324217,
+                0.23958544720656585
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4596064843783708,
+                -0.45960647726863046,
+                0.23958584523997298
+              ],
+              "pixels": 78
+            }
+          ]
+        }
+      ],
+      "view_fallbacks": 0,
+      "camera": {
+        "kind": "pinhole ray RGB-D, collision geometry, flat albedo",
+        "width": 480,
+        "height": 480,
+        "focal_pixels": 342.75552161810754,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "direction": "world -z, image up world +y"
+      },
+      "destinations_xy_m": [
+        [
+          0.45961940777125593,
+          0.4596194077712559
+        ],
+        [
+          -0.4596194077712559,
+          0.45961940777125593
+        ],
+        [
+          -0.459619407771256,
+          -0.4596194077712559
+        ],
+        [
+          0.4596194077712558,
+          -0.459619407771256
+        ]
+      ],
+      "base_translation_m": [
+        0.0,
+        0.0,
+        0.18
+      ],
+      "table_radius_m": 0.78,
+      "transit_tcp_z_m": 0.52,
+      "terminal_tcp_m": [
+        -0.45961686614729647,
+        -0.4596171631953498,
+        0.5200112640002195
+      ],
+      "terminal_target_m": [
+        -0.459619407771256,
+        -0.4596194077712559,
+        0.52
+      ],
+      "versions": {
+        "python": "3.11.18",
+        "numpy": "2.4.6",
+        "mujoco": "3.17.0"
+      },
+      "source_sha256": {
+        "src/ur5e_portfolio/simulation.py": "e8513247dfd8761a296fc221c89c2165a86fa3ddb5af2b4cc02975cb8d149cd8",
+        "src/ur5e_portfolio/reaching.py": "9e35678d322dba46846c67841968d910773855560959353bfe1489ac692a1a74",
+        "src/ur5e_portfolio/color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "src/ur5e_portfolio/kinematics.py": "b4cf86c1562fe71ef4e935d821993ff87b0a87105b6468b2ce5309094cd4d2f2",
+        "src/ur5e_portfolio/sensing.py": "40209a5395305feb7ede17123aafad260fa46e3cf030656be6dc0ef428973c04",
+        "src/ur5e_portfolio/jacobian_experiment.py": "503830efbe06682c3e759fd9af0f9b6d21c09442388b1faaa831fb0d327a215d",
+        "src/ur5e_portfolio/inverse_kinematics.py": "f6243c91d938faff836b083e5ac015d2f62293778bb67c30ad0719b5d0e84eaa",
+        "src/ur5e_portfolio/__init__.py": "80f35785923df6e83fb896774446c69966a72f7e9cf32f902778c1a1466a347d",
+        "src/ur5e_portfolio/trajectory.py": "f207a09d869b1abe41368eb8aa2ca9810d8d0bd6ce447bf4db417eaceb1e7dd4",
+        "src/ur5e_portfolio/pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240",
+        "src/ur5e_portfolio/sensing_benchmark.py": "bfc9edc676629a990e31fe98b359d3051a7c3b2a1f39d4217ab6c8f36900e725",
+        "src/ur5e_portfolio/approach.py": "be779b2b37fa259c3055d234160c708a91fa3c4a5ea9676033411fb4e03d48de",
+        "src/ur5e_portfolio/live_demo.py": "807ea68a175dbbcf62a6f4dc35b1e0c1a5508b0871645c945f6c74c0840d2d6e",
+        "src/ur5e_portfolio/ik_experiment.py": "b880581698952af7d11445b75c048ab53036da47e458b1eb65d7698d07afbd0a",
+        "src/ur5e_portfolio/joint_tracking.py": "dca6bb02576682cb91be0a990e41964b6deea47008e192b7aa32107c896837b4",
+        "src/ur5e_portfolio/color_vision.py": "15b887bedc639219a1b14df39fd8773f8a23347eef830f02e08574872935f9ef",
+        "src/ur5e_portfolio/kinematics_experiment.py": "ab252eb3847d0c90ff0aae02e30cbe5aa2f361eb56a2272b824bd21b03cdf257",
+        "src/ur5e_portfolio/circular_sorting.py": "8592de18c4b926953b4df816186914975cba16211a6c186be178ee0ca2cf38e7",
+        "src/ur5e_portfolio/approach_experiment.py": "3ddb901a2dab3eb34a62672c0c558845fb7447f1b5299f10e1046f677a659e0f"
+      },
+      "model_revision": "370c43965323c0944b433b202aac5058b5f907a9",
+      "limitations": [
+        "Classical baseline, not learned",
+        "Radially oriented squares; orientation is a scene assumption, not estimated",
+        "Ideal RGB-D ray image/depth; known calibration/dimensions",
+        "Annular TCP waypoints, not full-link collision-free planning",
+        "One prescribed IK angular branch; seam crossing uses long arcs",
+        "Physics checks do not validate a real robot"
+      ]
+    },
+    "results/circular_8/metrics.json": {
+      "success": true,
+      "maximum_xy_error_m": 0.0012234460954204589,
+      "counts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "contacts": {
+        "robot_table": 0,
+        "robot_nonselected_block": 0,
+        "robot_self": 0
+      },
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "results/circular_8/validation.json": {
+      "success": true,
+      "tests_run": 80,
+      "tests": [
+        "test_approach.ApproachTests.test_cap_satisfies_braking_inequality",
+        "test_approach.ApproachTests.test_dropout_requests_braking_then_resumes",
+        "test_approach.ApproachTests.test_nominal_converges_with_or_without_governor",
+        "test_approach.ApproachTests.test_obstacle_baseline_collides_and_governor_stops_with_margin",
+        "test_approach.ApproachTests.test_smaller_clearance_and_older_data_never_raise_cap",
+        "test_approach.ApproachTests.test_stale_missing_invalid_and_inside_margin_request_stop",
+        "test_circular_sorting.CircularSortingTests.test_all_source_and_highest_goal_poses_reachable",
+        "test_circular_sorting.CircularSortingTests.test_annular_segments_clear_the_centre",
+        "test_circular_sorting.CircularSortingTests.test_full_circle_sorting_is_physically_stable",
+        "test_circular_sorting.CircularSortingTests.test_round_camera_observes_all_quadrants",
+        "test_circular_sorting.CircularSortingTests.test_translated_fk_matches_actual_tcp",
+        "test_circular_sorting.CircularSortingTests.test_true_circular_table_and_blocks_in_all_octants",
+        "test_color_sorting.ColorSortingPhysicsTests.test_cluttered_scene_requires_exposing_floor_bases",
+        "test_color_sorting.ColorSortingPhysicsTests.test_evaluator_rejects_unsorted_initial_scene",
+        "test_color_sorting.ColorSortingPhysicsTests.test_floor_anchor_selection_ignores_stacked_tops",
+        "test_color_sorting.ColorSortingPhysicsTests.test_local_occlusion_falls_back_before_rejecting_placement",
+        "test_color_sorting.ColorSortingPhysicsTests.test_mixed_scene_has_hidden_blocks_and_balanced_inventory",
+        "test_color_vision.ColorPerceptionTests.test_optical_depth_unprojects_to_correct_world_plane",
+        "test_color_vision.ColorPerceptionTests.test_shades_keep_their_color_across_brightness",
+        "test_color_vision.ColorPerceptionTests.test_unknown_hues_and_gray_are_not_blocks",
+        "test_color_vision.RayCameraTests.test_gray_occluder_hides_both_blocks",
+        "test_color_vision.RayCameraTests.test_only_exposed_top_block_is_detected",
+        "test_color_vision.RayCameraTests.test_same_color_stack_keeps_top_height",
+        "test_inverse_kinematics.PositionIKMuJoCoTests.test_solution_reaches_same_target_in_simulator_geometry",
+        "test_inverse_kinematics.PositionIKTests.test_far_target_reports_failure_instead_of_success",
+        "test_inverse_kinematics.PositionIKTests.test_invalid_inputs_are_rejected",
+        "test_inverse_kinematics.PositionIKTests.test_iteration_budget_is_respected",
+        "test_inverse_kinematics.PositionIKTests.test_locked_joints_report_stalling",
+        "test_inverse_kinematics.PositionIKTests.test_singular_start_keeps_updates_finite_and_bounded",
+        "test_inverse_kinematics.PositionIKTests.test_small_seeded_reachable_targets_converge",
+        "test_inverse_kinematics.PositionIKTests.test_target_already_reached_takes_no_update",
+        "test_inverse_kinematics.PositionIKTests.test_upward_target_converges_with_bounded_monotonic_updates",
+        "test_jacobian.JacobianAgainstMuJoCoTests.test_both_blocks_match_mujoco_at_seeded_and_singular_poses",
+        "test_jacobian.JacobianMathTests.test_first_column_and_last_joint_geometry",
+        "test_jacobian.JacobianMathTests.test_halving_step_reduces_linearization_error_quadratically",
+        "test_jacobian.JacobianMathTests.test_invalid_inputs_are_rejected",
+        "test_jacobian.JacobianMathTests.test_matches_central_differences_in_world_axes",
+        "test_jacobian.JacobianMathTests.test_singular_and_regular_configurations",
+        "test_kinematics.KinematicsAgainstMuJoCoTests.test_all_frames_match_model_at_named_and_seeded_poses",
+        "test_kinematics.KinematicsMathTests.test_base_rotation_moves_tool_on_horizontal_circle",
+        "test_kinematics.KinematicsMathTests.test_full_revolutions_preserve_pose",
+        "test_kinematics.KinematicsMathTests.test_last_joint_rotates_orientation_but_not_this_sites_position",
+        "test_kinematics.KinematicsMathTests.test_rejects_invalid_inputs",
+        "test_kinematics.KinematicsMathTests.test_right_hand_rotation_and_normalized_axis",
+        "test_kinematics.KinematicsMathTests.test_rotation_inverse_and_rigid_transform_properties",
+        "test_pick_place.ContactManipulationTests.test_displaced_object_fails_verification_when_retry_disabled",
+        "test_pick_place.ContactManipulationTests.test_nominal_sustained_lift_transport_release_and_supported_placement",
+        "test_pick_place.ContactManipulationTests.test_retry_modes_share_identical_initial_failed_attempt",
+        "test_pick_place.ContactManipulationTests.test_single_retry_reacquires_object_and_completes_task",
+        "test_pick_place.GripperIntegrationTests.test_command_closes_and_reopens_physical_finger_linkages",
+        "test_pick_place.GripperIntegrationTests.test_free_object_and_only_internal_gripper_equalities",
+        "test_pick_place.GripperIntegrationTests.test_invalid_timestep_rejected",
+        "test_pick_place.GripperIntegrationTests.test_tcp_offset_and_adjusted_jacobian_match_simulator",
+        "test_pick_place.SensorPolicyTests.test_complete_dropout_fails_with_bounded_time",
+        "test_pick_place.SensorPolicyTests.test_lift_decision_uses_observation_even_when_truth_differs",
+        "test_pick_place.SensorPolicyTests.test_noisy_displaced_recovery_and_ablation",
+        "test_reaching.CartesianReachingTests.test_both_modes_are_identical_before_target_jump",
+        "test_reaching.CartesianReachingTests.test_command_rate_at_controller_ticks_respects_bound",
+        "test_reaching.CartesianReachingTests.test_force_pulse_causes_error_then_feedback_recovers",
+        "test_reaching.CartesianReachingTests.test_orientation_limits_contacts_and_warnings",
+        "test_reaching.CartesianReachingTests.test_retargeting_reaches_new_goal_while_frozen_reference_fails",
+        "test_reaching.RotationVectorTests.test_rejects_invalid_rotations",
+        "test_reaching.RotationVectorTests.test_zero_small_and_pi_rotation_roundtrips",
+        "test_sensing.PositionSensingTests.test_delivery_delay_sample_hold_and_age",
+        "test_sensing.PositionSensingTests.test_invalid_settings",
+        "test_sensing.PositionSensingTests.test_seed_reproduces_noise_and_dropouts",
+        "test_sensing.PositionSensingTests.test_total_dropout_never_calls_position_provider",
+        "test_sensing.PositionSensingTests.test_velocity_is_estimated_from_positions",
+        "test_simulation.UR5eSimulationTests.test_home_reset_is_repeatable_after_motion",
+        "test_simulation.UR5eSimulationTests.test_invalid_timestep_is_rejected",
+        "test_simulation.UR5eSimulationTests.test_motion_tracks_without_contacts_limits_or_saturation",
+        "test_simulation.UR5eSimulationTests.test_rejects_incorrect_actuator_semantics",
+        "test_simulation.UR5eSimulationTests.test_rejects_out_of_range_and_invalid_commands",
+        "test_simulation.UR5eSimulationTests.test_repeated_trial_is_deterministic",
+        "test_simulation.UR5eSimulationTests.test_ten_second_home_hold_remains_finite_and_contact_free",
+        "test_simulation.UR5eSimulationTests.test_tracking_metrics_are_consistent_at_half_timestep",
+        "test_trajectory.QuinticTrajectoryTests.test_boundary_conditions_and_endpoint_holds",
+        "test_trajectory.QuinticTrajectoryTests.test_derivatives_against_central_differences",
+        "test_trajectory.QuinticTrajectoryTests.test_duration_scaling_and_no_overshoot",
+        "test_trajectory.QuinticTrajectoryTests.test_invalid_inputs"
+      ],
+      "not_repeated": [
+        "test_color_sorting.ColorSortingPhysicsTests.test_buffer_preparation_then_four_level_physical_stacks",
+        "test_color_sorting.ColorSortingPhysicsTests.test_eight_blocks_are_physically_supported_in_four_stable_stacks",
+        "test_color_sorting.ColorSortingPhysicsTests.test_reusing_floor_anchors_reduces_physical_relocations"
+      ],
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "results/circular_16/summary.json": {
+      "success": true,
+      "failure": null,
+      "state": "SUCCESS",
+      "seed": 0,
+      "blocks": 16,
+      "duration_s": 770.1719999886998,
+      "moves": 16,
+      "counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "contacts": {
+        "robot_table": 0,
+        "robot_nonselected_block": 0,
+        "robot_self": 0
+      },
+      "joint_limit_violation_samples": 0,
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "minimum_tcp_radius_m": 0.4693448703049418,
+      "stable_final_s": 2.0009999999526826,
+      "items": [
+        {
+          "index": 0,
+          "color": "yellow",
+          "position_m": [
+            -0.4595987295123285,
+            -0.45990305150462035,
+            0.3185778325438677
+          ],
+          "level": 3,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 1,
+          "color": "red",
+          "position_m": [
+            0.45874765898389275,
+            0.45896628911397785,
+            0.23914997960576923
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 2,
+          "color": "blue",
+          "position_m": [
+            0.4593062091531582,
+            -0.45904816776416746,
+            0.2787853081600077
+          ],
+          "level": 2,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 3,
+          "color": "yellow",
+          "position_m": [
+            -0.45982187429916577,
+            -0.4600721732888973,
+            0.19963290597269537
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 4,
+          "color": "green",
+          "position_m": [
+            -0.45436189022270457,
+            0.4540538071707434,
+            0.31853451865390264
+          ],
+          "level": 3,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 5,
+          "color": "red",
+          "position_m": [
+            0.458788241205655,
+            0.45901526321276487,
+            0.27878344565570734
+          ],
+          "level": 2,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 6,
+          "color": "green",
+          "position_m": [
+            -0.456173591598335,
+            0.45591590005122284,
+            0.23913179557374825
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 7,
+          "color": "blue",
+          "position_m": [
+            0.4597629260188356,
+            -0.4595350905992124,
+            0.3185781338269398
+          ],
+          "level": 3,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 8,
+          "color": "green",
+          "position_m": [
+            -0.4568903879008501,
+            0.45655035633255886,
+            0.2787751803346579
+          ],
+          "level": 2,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 9,
+          "color": "yellow",
+          "position_m": [
+            -0.4609026113357549,
+            -0.46122035408994044,
+            0.2787851260059665
+          ],
+          "level": 2,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 10,
+          "color": "yellow",
+          "position_m": [
+            -0.46041044054324565,
+            -0.4607086819778671,
+            0.2391525389223233
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 11,
+          "color": "green",
+          "position_m": [
+            -0.46021608462732944,
+            0.45998491854951684,
+            0.1996394302454002
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 12,
+          "color": "red",
+          "position_m": [
+            0.46065996258604086,
+            0.46087957647203004,
+            0.19963334133699207
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 13,
+          "color": "blue",
+          "position_m": [
+            0.4599633483074805,
+            -0.45970568560172065,
+            0.19963295247345567
+          ],
+          "level": 0,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 14,
+          "color": "blue",
+          "position_m": [
+            0.4589142428599646,
+            -0.45864826348982174,
+            0.2391521229631046
+          ],
+          "level": 1,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        },
+        {
+          "index": 15,
+          "color": "red",
+          "position_m": [
+            0.4606887491442216,
+            0.46092723938012803,
+            0.31857616927409477
+          ],
+          "level": 3,
+          "correct": true,
+          "quiet": true,
+          "supported": true
+        }
+      ],
+      "layout": [
+        {
+          "name": "object",
+          "color": 2,
+          "initial_xy_m": [
+            0.4408475207951162,
+            0.1826050220518922
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": -1.1780972450961724,
+          "rgba": [
+            0.844156853472275,
+            0.7842647043059661,
+            0.10615811394526094,
+            1.0
+          ]
+        },
+        {
+          "name": "block_1",
+          "color": 0,
+          "initial_xy_m": [
+            0.18395298335827598,
+            0.444101787262542
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": -0.39269908169872414,
+          "rgba": [
+            0.944250601632869,
+            0.04781846963785886,
+            0.07034190809274758,
+            1.0
+          ]
+        },
+        {
+          "name": "block_2",
+          "color": 3,
+          "initial_xy_m": [
+            -0.18411407059605647,
+            0.44449068625671706
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 0.39269908169872414,
+          "rgba": [
+            0.1151568631289462,
+            0.09327174728155802,
+            0.7666764271937311,
+            1.0
+          ]
+        },
+        {
+          "name": "block_3",
+          "color": 2,
+          "initial_xy_m": [
+            -0.44143941438330786,
+            0.1828501924036029
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 1.1780972450961724,
+          "rgba": [
+            0.7131812618187234,
+            0.7430725626676867,
+            0.11827374952351799,
+            1.0
+          ]
+        },
+        {
+          "name": "block_4",
+          "color": 1,
+          "initial_xy_m": [
+            -0.4433836570730536,
+            -0.1836555240942402
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 1.9634954084936207,
+          "rgba": [
+            0.04935574732478115,
+            0.7573385590127211,
+            0.10891789681420198,
+            1.0
+          ]
+        },
+        {
+          "name": "block_5",
+          "color": 0,
+          "initial_xy_m": [
+            -0.1838522872220843,
+            -0.4438586852848688
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 2.7488935718910685,
+          "rgba": [
+            0.75137336765214,
+            0.10768006347260888,
+            0.13244694320311806,
+            1.0
+          ]
+        },
+        {
+          "name": "block_6",
+          "color": 1,
+          "initial_xy_m": [
+            0.18343919385795693,
+            -0.4428613896826667
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 3.5342917352885177,
+          "rgba": [
+            0.1906199031649478,
+            0.8369561434058127,
+            0.24510556994978655,
+            1.0
+          ]
+        },
+        {
+          "name": "block_7",
+          "color": 3,
+          "initial_xy_m": [
+            0.44115625734599967,
+            -0.18273290491846875
+          ],
+          "initial_z_m": 0.205,
+          "yaw_rad": 4.319689898685965,
+          "rgba": [
+            0.11816592331930893,
+            0.07143573368419578,
+            0.7218108328978856,
+            1.0
+          ]
+        },
+        {
+          "name": "block_8",
+          "color": 1,
+          "initial_xy_m": [
+            0.4408475207951162,
+            0.1826050220518922
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": -1.1780972450961724,
+          "rgba": [
+            0.20011959749911354,
+            0.7508351181636981,
+            0.2449041106847845,
+            1.0
+          ]
+        },
+        {
+          "name": "block_9",
+          "color": 2,
+          "initial_xy_m": [
+            0.18395298335827598,
+            0.444101787262542
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": -0.39269908169872414,
+          "rgba": [
+            0.8888972810861883,
+            0.8335965049911724,
+            0.15682098783058848,
+            1.0
+          ]
+        },
+        {
+          "name": "block_10",
+          "color": 2,
+          "initial_xy_m": [
+            -0.18411407059605647,
+            0.44449068625671706
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": 0.39269908169872414,
+          "rgba": [
+            0.7713655519464585,
+            0.7385156718839578,
+            0.2067530434350485,
+            1.0
+          ]
+        },
+        {
+          "name": "block_11",
+          "color": 1,
+          "initial_xy_m": [
+            -0.44143941438330786,
+            0.1828501924036029
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": 1.1780972450961724,
+          "rgba": [
+            0.2533062807542535,
+            0.8240997157960552,
+            0.21354632182935618,
+            1.0
+          ]
+        },
+        {
+          "name": "block_12",
+          "color": 0,
+          "initial_xy_m": [
+            -0.4433836570730536,
+            -0.1836555240942402
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": 1.9634954084936207,
+          "rgba": [
+            0.709854633190464,
+            0.08904500144588609,
+            0.11603881945103012,
+            1.0
+          ]
+        },
+        {
+          "name": "block_13",
+          "color": 3,
+          "initial_xy_m": [
+            -0.1838522872220843,
+            -0.4438586852848688
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": 2.7488935718910685,
+          "rgba": [
+            0.18595471352272505,
+            0.13361993278146583,
+            0.6816485838710689,
+            1.0
+          ]
+        },
+        {
+          "name": "block_14",
+          "color": 3,
+          "initial_xy_m": [
+            0.18343919385795693,
+            -0.4428613896826667
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": 3.5342917352885177,
+          "rgba": [
+            0.07256462042061872,
+            0.052209535112214676,
+            0.7821131464147352,
+            1.0
+          ]
+        },
+        {
+          "name": "block_15",
+          "color": 0,
+          "initial_xy_m": [
+            0.44115625734599967,
+            -0.18273290491846875
+          ],
+          "initial_z_m": 0.245,
+          "yaw_rad": 4.319689898685965,
+          "rgba": [
+            0.7775685874547227,
+            0.19206842306387914,
+            0.12831744969088676,
+            1.0
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "time_s": 1.3099999999999665,
+          "color": "green",
+          "source_m": [
+            -0.43970220330741744,
+            0.18275688285616917,
+            0.23958553044226363
+          ],
+          "destination_m": [
+            -0.4596194077712559,
+            0.45961940777125593,
+            0.2
+          ]
+        },
+        {
+          "time_s": 33.57000000001246,
+          "color": "yellow",
+          "source_m": [
+            -0.44070104086575723,
+            0.18300297459679749,
+            0.19989224457978363
+          ],
+          "destination_m": [
+            -0.459619407771256,
+            -0.4596194077712559,
+            0.2
+          ]
+        },
+        {
+          "time_s": 70.92999999997463,
+          "color": "blue",
+          "source_m": [
+            -0.18455862616860658,
+            -0.443302094508163,
+            0.23964035639126272
+          ],
+          "destination_m": [
+            0.4596194077712558,
+            -0.459619407771256,
+            0.2
+          ]
+        },
+        {
+          "time_s": 107.17000000014767,
+          "color": "blue",
+          "source_m": [
+            0.18455864518583703,
+            -0.44330224802582063,
+            0.23963999920383974
+          ],
+          "destination_m": [
+            0.4596194077712558,
+            -0.459619407771256,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 135.720000000284,
+          "color": "green",
+          "source_m": [
+            0.1830029745967975,
+            -0.4444357954493653,
+            0.19989224457978363
+          ],
+          "destination_m": [
+            -0.4596194077712559,
+            0.45961940777125593,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 185.30000000052073,
+          "color": "yellow",
+          "source_m": [
+            -0.18455810327631167,
+            0.4433038193583857,
+            0.23963437029303516
+          ],
+          "destination_m": [
+            -0.459619407771256,
+            -0.4596194077712559,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 227.1600000007206,
+          "color": "red",
+          "source_m": [
+            -0.4414929655590979,
+            -0.18455804901902384,
+            0.2396437671194637
+          ],
+          "destination_m": [
+            0.45961940777125593,
+            0.4596194077712559,
+            0.2
+          ]
+        },
+        {
+          "time_s": 276.8300000003657,
+          "color": "green",
+          "source_m": [
+            0.43968365703801593,
+            0.18274919389587185,
+            0.23964009211749618
+          ],
+          "destination_m": [
+            -0.4596194077712559,
+            0.45961940777125593,
+            0.28
+          ]
+        },
+        {
+          "time_s": 317.81999999939643,
+          "color": "green",
+          "source_m": [
+            -0.44443579544936523,
+            -0.1830029745967975,
+            0.19989224457978363
+          ],
+          "destination_m": [
+            -0.4596194077712559,
+            0.45961940777125593,
+            0.32
+          ]
+        },
+        {
+          "time_s": 358.730999998429,
+          "color": "yellow",
+          "source_m": [
+            0.18274876145966307,
+            0.4433033545439443,
+            0.23963764304590277
+          ],
+          "destination_m": [
+            -0.459619407771256,
+            -0.4596194077712559,
+            0.28
+          ]
+        },
+        {
+          "time_s": 412.9709999971464,
+          "color": "red",
+          "source_m": [
+            0.1830029745967975,
+            0.4444357954493653,
+            0.19989224457978363
+          ],
+          "destination_m": [
+            0.45961940777125593,
+            0.4596194077712559,
+            0.24000000000000002
+          ]
+        },
+        {
+          "time_s": 462.5809999959733,
+          "color": "yellow",
+          "source_m": [
+            0.44070104086575723,
+            0.18300297459679754,
+            0.1998922445797834
+          ],
+          "destination_m": [
+            -0.459619407771256,
+            -0.4596194077712559,
+            0.32
+          ]
+        },
+        {
+          "time_s": 516.8909999946891,
+          "color": "red",
+          "source_m": [
+            -0.18300297459679754,
+            -0.4444357954493653,
+            0.1998922445797834
+          ],
+          "destination_m": [
+            0.45961940777125593,
+            0.4596194077712559,
+            0.28
+          ]
+        },
+        {
+          "time_s": 572.1909999933814,
+          "color": "blue",
+          "source_m": [
+            -0.18487035188860157,
+            0.4444357954493653,
+            0.1998922445797834
+          ],
+          "destination_m": [
+            0.4596194077712558,
+            -0.459619407771256,
+            0.28
+          ]
+        },
+        {
+          "time_s": 634.0309999919191,
+          "color": "red",
+          "source_m": [
+            0.4396842788307997,
+            -0.1827494542308561,
+            0.23963776211641377
+          ],
+          "destination_m": [
+            0.45961940777125593,
+            0.4596194077712559,
+            0.32
+          ]
+        },
+        {
+          "time_s": 700.6009999903449,
+          "color": "blue",
+          "source_m": [
+            0.44070104086575723,
+            -0.18300297459679754,
+            0.1998922445797834
+          ],
+          "destination_m": [
+            0.4596194077712558,
+            -0.459619407771256,
+            0.32
+          ]
+        }
+      ],
+      "events": [
+        {
+          "time_s": 1.0000000000000007,
+          "from_state": "SETTLE",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 1.3099999999999665,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 9.640000000000096,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 13.319999999998057,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 14.529999999997386,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 18.209999999999273,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 24.05000000000641,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 28.170000000011445,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 29.170000000012667,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 33.260000000013186,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 33.57000000001246,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 39.35999999999897,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 43.549999999989204,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 44.759999999986384,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 48.94999999997662,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 61.41999999994756,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 65.53999999994889,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 66.53999999995366,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 70.6299999999732,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 70.92999999997463,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 76.67000000000203,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 80.3500000000196,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 81.55000000002534,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 85.22000000004286,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 97.66000000010226,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 101.78000000012193,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 102.7800000001267,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 106.87000000014623,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 107.17000000014767,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 112.91000000017507,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 116.59000000019265,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 117.79000000019838,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 121.4600000002159,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 127.2200000002434,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 130.83000000026064,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 131.83000000026541,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 135.42000000028256,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 135.720000000284,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 141.4800000003115,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 145.6700000003315,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 146.87000000033723,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 151.06000000035723,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 176.80000000048014,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 180.41000000049738,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 181.41000000050215,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 185.0000000005193,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            1,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 185.30000000052073,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 191.04000000054813,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 194.7200000005657,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 195.92000000057143,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 199.600000000589,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 218.66000000068001,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 222.27000000069725,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 223.27000000070203,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 226.86000000071917,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            2,
+            1,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 227.1600000007206,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 232.91000000074806,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 236.59000000076563,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 237.79000000077136,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 241.46000000078888,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 267.30000000059107,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 271.42000000049364,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 272.43000000046976,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 276.52000000037305,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            0,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 276.8300000003657,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 282.63000000022856,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 286.31000000014154,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 287.52000000011293,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 291.19000000002615,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 310.29999999957425,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 313.4099999995007,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 314.41999999947683,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 317.50999999940376,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 317.81999999939643,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 330.20999999910345,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 334.39999999900436,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 335.60099999897596,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 339.7909999988769,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 352.2109999985832,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 354.8209999985215,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 355.8309999984976,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 358.42099999843634,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 358.730999998429,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 371.14099999813556,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 374.82099999804853,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 376.0309999980199,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 379.7109999979329,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 405.45099999732423,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 408.5609999972507,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 409.5709999972268,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 412.66099999715374,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            4,
+            2,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 412.9709999971464,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 438.6709999965387,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 442.8609999964396,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 444.070999996411,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 448.2609999963119,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 454.06099999617476,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 457.6709999960894,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 458.6809999960655,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 462.2709999959806,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            1,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 462.5809999959733,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 468.3609999958366,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 472.5509999957375,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 473.7609999957089,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 477.95099999560983,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 510.3709999948432,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 512.9809999947815,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 513.9909999947577,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 516.5809999946964,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            2,
+            4,
+            3,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 516.8909999946891,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 522.6509999945529,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 526.8409999944538,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 528.0509999944252,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 532.2409999943261,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 564.6709999935592,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 567.7809999934857,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 568.7909999934618,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 571.8809999933887,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 572.1909999933814,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 584.5709999930887,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 588.7609999929896,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 589.970999992961,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 594.1609999928619,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 626.5109999920969,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 629.6209999920234,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 630.6309999919995,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 633.7209999919264,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            3,
+            4,
+            4,
+            2
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 634.0309999919191,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 639.8309999917819,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 643.5109999916949,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 644.7209999916663,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 648.4009999915793,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 694.0809999904991,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 696.6909999904374,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 697.7009999904135,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 700.2909999903522,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            3,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 700.6009999903449,
+          "from_state": "OBSERVE",
+          "to_state": "TRANSIT",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 746.2309999892659,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PICK",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 750.4209999891668,
+          "from_state": "DESCEND_PICK",
+          "to_state": "CLOSE",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 751.6309999891382,
+          "from_state": "CLOSE",
+          "to_state": "LIFT",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 755.8209999890391,
+          "from_state": "LIFT",
+          "to_state": "TRANSIT",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 761.6509999889013,
+          "from_state": "TRANSIT",
+          "to_state": "DESCEND_PLACE",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 764.2609999888396,
+          "from_state": "DESCEND_PLACE",
+          "to_state": "RELEASE",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 765.2709999888157,
+          "from_state": "RELEASE",
+          "to_state": "RETREAT",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 767.8609999887544,
+          "from_state": "RETREAT",
+          "to_state": "OBSERVE",
+          "counts": [
+            4,
+            4,
+            4,
+            3
+          ],
+          "reason": null
+        },
+        {
+          "time_s": 768.1709999887471,
+          "from_state": "OBSERVE",
+          "to_state": "SUCCESS",
+          "counts": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "reason": null
+        }
+      ],
+      "observations": [
+        {
+          "time_s": 1.3099999999999665,
+          "detections": [
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.18456635694385223,
+                0.44332115148279094,
+                0.23958553044226275
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.1845663569438563,
+                0.44332115148278817,
+                0.23958553044225975
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.43970220330741744,
+                0.18275688285616917,
+                0.23958553044226363
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.4397022033074171,
+                0.1827568828561691,
+                0.23958553044226552
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4397022033074174,
+                -0.1827568828561694,
+                0.23958553044226774
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.4433211514827812,
+                -0.18456635694385498,
+                0.2395855304422674
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18456635694385348,
+                -0.44332115148278856,
+                0.2395855304422642
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.18456635694385076,
+                -0.4433211514827873,
+                0.23958553044226463
+              ],
+              "pixels": 68
+            }
+          ]
+        },
+        {
+          "time_s": 33.57000000001246,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.46124219107559844,
+                0.4612421910756,
+                0.19989224457981405
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.18455808538042967,
+                0.44330367909909063,
+                0.23963552056278217
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.1827489747637102,
+                0.4433038100584306,
+                0.23963737246621045
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.43968480509132285,
+                0.18274933441516528,
+                0.239633812477731
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.44070104086575723,
+                0.18300297459679749,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968433238779425,
+                -0.18274947658707147,
+                0.23963761848352375
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.4432998574973982,
+                -0.18455926301234585,
+                0.23963662921330944
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18455865720124284,
+                -0.443302169513091,
+                0.2396401450906959
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.1845586665655653,
+                -0.4433023036717607,
+                0.23963982569962852
+              ],
+              "pixels": 68
+            }
+          ]
+        },
+        {
+          "time_s": 70.92999999997463,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4612421910756018,
+                0.4612421910756018,
+                0.1998922445797834
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.18455807952039854,
+                0.44330368381833607,
+                0.2396347386954977
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.1827489992373509,
+                0.4433038937158654,
+                0.2396364089760478
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.4396848224584196,
+                0.1827493388429018,
+                0.23963375645140353
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4396843697811179,
+                -0.18274949218079126,
+                0.23963751700895533
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.4432993441694506,
+                -0.18455897673109206,
+                0.2396384130069439
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4593748137837982,
+                -0.45937481378379846,
+                0.19989224457981206
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18455862616860658,
+                -0.443302094508163,
+                0.23964035639126272
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.18455862222531183,
+                -0.4433021974728676,
+                0.23964012158051942
+              ],
+              "pixels": 68
+            }
+          ]
+        },
+        {
+          "time_s": 107.17000000014767,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4612421910756018,
+                0.4612421910756018,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.18455812157487117,
+                0.44330382520651623,
+                0.2396343486672511
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.18274899968064667,
+                0.44330391031776345,
+                0.2396363840872621
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.43968496544907343,
+                0.18274939315103944,
+                0.23963334015712637
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968437856552356,
+                -0.18274949584479744,
+                0.23963749322834862
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.4432988875991149,
+                -0.1845587063283446,
+                0.23964007510892985
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.19989224457978352
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45937481378379774,
+                -0.45937481378379774,
+                0.19989224457978363
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.18455864518583703,
+                -0.44330224802582063,
+                0.23963999920383974
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45937481378379663,
+                -0.4593748137837955,
+                0.19989224457981938
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 135.720000000284,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4612421910756018,
+                0.4612421910756018,
+                0.1998922445797834
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.18455810380640342,
+                0.4433037913683892,
+                0.23963444456747265
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.18274897415371505,
+                0.44330385160831765,
+                0.23963655281613908
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.43968498708178166,
+                0.18274939980921637,
+                0.23963327325001407
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968439710167384,
+                -0.18274950357479725,
+                0.23963744293264624
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.4432986615661887,
+                -0.1845585699704128,
+                0.2396409098861403
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.1830029745967975,
+                -0.44443579544936523,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.1830029745967975,
+                -0.4444357954493653,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45937481378379785,
+                -0.45937481378379785,
+                0.1998922445797834
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4596066161025888,
+                -0.4577971803273148,
+                0.23958456563389055
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 185.30000000052073,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4596073883846285,
+                0.4559904022058138,
+                0.23957895165638513
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.18455810327631167,
+                0.4433038193583857,
+                0.23963437029303516
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.18274895368450766,
+                0.4433038160861597,
+                0.23963667183344964
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.4396835771465655,
+                0.18274916055589757,
+                0.23964030211690504
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4396844320735521,
+                -0.18274951815839335,
+                0.2396373480030112
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.44149366972713844,
+                -0.1845583046283851,
+                0.23964224089009048
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.1830029745967975,
+                -0.4444357954493653,
+                0.19989224457978352
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45937481378379774,
+                -0.45937481378379774,
+                0.19989224457978363
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960661523883867,
+                -0.457797180079705,
+                0.23958456123020036
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 227.1600000007206,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45960737382384487,
+                0.4559904174627352,
+                0.2395789312219814
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.18274894574372702,
+                0.44330381234836547,
+                0.23963670385327465
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860154,
+                0.4444357954493653,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.43968361266417755,
+                0.18274917537821594,
+                0.2396402087863201
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4396844629991185,
+                -0.18274953105423086,
+                0.23963726402535293
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.4414929655590979,
+                -0.18455804901902384,
+                0.2396437671194637
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4596064317266463,
+                -0.45960643645316923,
+                0.23958570931071824
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4596066144047999,
+                -0.45779717977428747,
+                0.23958455770734757
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 276.8300000003657,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4596073551582353,
+                0.4559904348919648,
+                0.2395789093074995
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4612421910755978,
+                0.4612421910755967,
+                0.1998922445798205
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.1827488375446881,
+                0.44330353194835037,
+                0.23963713795490219
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860154,
+                0.4444357954493653,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "green",
+              "center_m": [
+                0.43968365703801593,
+                0.18274919389587185,
+                0.23964009211749618
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.4444357954493653,
+                -0.18300297459679754,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968533244805547,
+                -0.18274955078796531,
+                0.23963345601117828
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4596064310606385,
+                -0.4596064358559351,
+                0.23958571435973688
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960661328530455,
+                -0.4577971792922357,
+                0.23958455377169222
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 317.81999999939643,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4607198208642266,
+                0.46071980168424054,
+                0.2791304536161934
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4612421910756019,
+                0.4612421910756019,
+                0.1998922445797834
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.18274880336452015,
+                0.44330345418943284,
+                0.23963736179732745
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860157,
+                0.44443579544936535,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44070104086575723,
+                0.18300297459679749,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.44443579544936523,
+                -0.1830029745967975,
+                0.19989224457978363
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968428881519717,
+                -0.18274945838669635,
+                0.239637734412281
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45960643048365524,
+                -0.4596064353364586,
+                0.23958571863849523
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4596066122510303,
+                -0.4577971787924888,
+                0.23958455073373
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 358.730999998429,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45913985809264046,
+                0.45913984950838804,
+                0.31857291221225215
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4612421910756018,
+                0.4612421910756018,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.18274876145966307,
+                0.4433033545439443,
+                0.23963764304590277
+              ],
+              "pixels": 69
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860157,
+                0.44443579544936535,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44070104086575723,
+                0.18300297459679754,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968431505793126,
+                -0.18274946933111114,
+                0.23963766325150873
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45960642988229033,
+                -0.45960643479317653,
+                0.23958572301278128
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960661111521717,
+                -0.45779717819796195,
+                0.23958454790029196
+              ],
+              "pixels": 72
+            }
+          ]
+        },
+        {
+          "time_s": 412.9709999971464,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45740777327451687,
+                0.4574077638383329,
+                0.3186704548906699
+              ],
+              "pixels": 84
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.46124219107560177,
+                0.46124219107560177,
+                0.19989224457978363
+              ],
+              "pixels": 66
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860157,
+                0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.1830029745967975,
+                0.4444357954493653,
+                0.19989224457978363
+              ],
+              "pixels": 64
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44070104086575723,
+                0.18300297459679749,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4396843422373131,
+                -0.18274948066619773,
+                0.23963758955467954
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960660944332765,
+                -0.4577971772559303,
+                0.2395845444652374
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.46072019311587176,
+                -0.46072020541041997,
+                0.2791308506163921
+              ],
+              "pixels": 85
+            }
+          ]
+        },
+        {
+          "time_s": 462.5809999959733,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45910061873849817,
+                0.4591005848457659,
+                0.318678833998181
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4577979240502209,
+                0.4596073223923168,
+                0.23958224565632782
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860157,
+                0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                0.44070104086575723,
+                0.18300297459679754,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968439437043294,
+                -0.1827495024061304,
+                0.23963744803714052
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960660774119777,
+                -0.457797176233798,
+                0.23958454166150947
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.46072021083423553,
+                -0.4607202239582773,
+                0.27913085316627817
+              ],
+              "pixels": 85
+            }
+          ]
+        },
+        {
+          "time_s": 516.8909999946891,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.45575792997878656,
+                0.45575791420859757,
+                0.31856332599882775
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.45779792548370346,
+                0.45960732237535923,
+                0.23958223024835348
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860154,
+                0.4444357954493653,
+                0.19989224457978363
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4396844498068249,
+                -0.18274952552253465,
+                0.23963729747358634
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "red",
+              "center_m": [
+                -0.18300297459679754,
+                -0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 62
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45960660567935274,
+                -0.4577971749303038,
+                0.23958453898392
+              ],
+              "pixels": 72
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4591398266168166,
+                -0.45913983449428813,
+                0.3185773349419867
+              ],
+              "pixels": 85
+            }
+          ]
+        },
+        {
+          "time_s": 572.1909999933814,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4557584659916616,
+                0.4557584466502239,
+                0.31856246501931207
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4589687773761858,
+                0.4589687786459927,
+                0.27912804732433505
+              ],
+              "pixels": 84
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                -0.18487035188860157,
+                0.4444357954493653,
+                0.1998922445797834
+              ],
+              "pixels": 63
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.43968449559499095,
+                -0.1827495446151068,
+                0.2396371730659204
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4596066033566518,
+                -0.45598841677677,
+                0.23958349012803384
+              ],
+              "pixels": 78
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4591398325585569,
+                -0.45913984277139913,
+                0.31857734611789823
+              ],
+              "pixels": 85
+            }
+          ]
+        },
+        {
+          "time_s": 634.0309999919191,
+          "detections": [
+            {
+              "color": "green",
+              "center_m": [
+                -0.4557587415188664,
+                0.45575871746273633,
+                0.3185548364730464
+              ],
+              "pixels": 85
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4589687468497733,
+                0.4589687481915521,
+                0.2791280182043364
+              ],
+              "pixels": 84
+            },
+            {
+              "color": "red",
+              "center_m": [
+                0.4396842788307997,
+                -0.1827494542308561,
+                0.23963776211641377
+              ],
+              "pixels": 68
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.4589679293181617,
+                -0.458967928910892,
+                0.27913098930147673
+              ],
+              "pixels": 84
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45913983631862043,
+                -0.4591398496213145,
+                0.3185773733881675
+              ],
+              "pixels": 85
+            }
+          ]
+        },
+        {
+          "time_s": 700.6009999903449,
+          "detections": [
+            {
+              "color": "red",
+              "center_m": [
+                0.45914030424457186,
+                0.45914029716306815,
+                0.3185770791425011
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.4557582620045302,
+                0.45575823187006514,
+                0.3185452191428503
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.44070104086575723,
+                -0.18300297459679754,
+                0.1998922445797834
+              ],
+              "pixels": 64
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45896792070353476,
+                -0.45896792022094024,
+                0.27913096868361
+              ],
+              "pixels": 84
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.4591398349555841,
+                -0.4591398522539064,
+                0.3185774270625731
+              ],
+              "pixels": 85
+            }
+          ]
+        },
+        {
+          "time_s": 768.1709999887471,
+          "detections": [
+            {
+              "color": "red",
+              "center_m": [
+                0.4591403642195079,
+                0.4591403557728192,
+                0.3185768252385974
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "green",
+              "center_m": [
+                -0.45238725518880263,
+                0.452387217625197,
+                0.3185209051122616
+              ],
+              "pixels": 91
+            },
+            {
+              "color": "yellow",
+              "center_m": [
+                -0.45913982445437185,
+                -0.45913984665970775,
+                0.31857751836996073
+              ],
+              "pixels": 85
+            },
+            {
+              "color": "blue",
+              "center_m": [
+                0.45913968077744205,
+                -0.4591396945948222,
+                0.3185781482496248
+              ],
+              "pixels": 85
+            }
+          ]
+        }
+      ],
+      "view_fallbacks": 0,
+      "camera": {
+        "kind": "pinhole ray RGB-D, collision geometry, flat albedo",
+        "width": 480,
+        "height": 480,
+        "focal_pixels": 342.75552161810754,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "direction": "world -z, image up world +y"
+      },
+      "destinations_xy_m": [
+        [
+          0.45961940777125593,
+          0.4596194077712559
+        ],
+        [
+          -0.4596194077712559,
+          0.45961940777125593
+        ],
+        [
+          -0.459619407771256,
+          -0.4596194077712559
+        ],
+        [
+          0.4596194077712558,
+          -0.459619407771256
+        ]
+      ],
+      "base_translation_m": [
+        0.0,
+        0.0,
+        0.18
+      ],
+      "table_radius_m": 0.78,
+      "transit_tcp_z_m": 0.52,
+      "terminal_tcp_m": [
+        0.4596170117997728,
+        -0.45961661600056586,
+        0.5200113377927463
+      ],
+      "terminal_target_m": [
+        0.4596194077712558,
+        -0.459619407771256,
+        0.52
+      ],
+      "versions": {
+        "python": "3.11.18",
+        "numpy": "2.4.6",
+        "mujoco": "3.17.0"
+      },
+      "source_sha256": {
+        "src/ur5e_portfolio/simulation.py": "e8513247dfd8761a296fc221c89c2165a86fa3ddb5af2b4cc02975cb8d149cd8",
+        "src/ur5e_portfolio/reaching.py": "9e35678d322dba46846c67841968d910773855560959353bfe1489ac692a1a74",
+        "src/ur5e_portfolio/color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "src/ur5e_portfolio/kinematics.py": "b4cf86c1562fe71ef4e935d821993ff87b0a87105b6468b2ce5309094cd4d2f2",
+        "src/ur5e_portfolio/sensing.py": "40209a5395305feb7ede17123aafad260fa46e3cf030656be6dc0ef428973c04",
+        "src/ur5e_portfolio/jacobian_experiment.py": "503830efbe06682c3e759fd9af0f9b6d21c09442388b1faaa831fb0d327a215d",
+        "src/ur5e_portfolio/inverse_kinematics.py": "f6243c91d938faff836b083e5ac015d2f62293778bb67c30ad0719b5d0e84eaa",
+        "src/ur5e_portfolio/__init__.py": "80f35785923df6e83fb896774446c69966a72f7e9cf32f902778c1a1466a347d",
+        "src/ur5e_portfolio/trajectory.py": "f207a09d869b1abe41368eb8aa2ca9810d8d0bd6ce447bf4db417eaceb1e7dd4",
+        "src/ur5e_portfolio/pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240",
+        "src/ur5e_portfolio/sensing_benchmark.py": "bfc9edc676629a990e31fe98b359d3051a7c3b2a1f39d4217ab6c8f36900e725",
+        "src/ur5e_portfolio/approach.py": "be779b2b37fa259c3055d234160c708a91fa3c4a5ea9676033411fb4e03d48de",
+        "src/ur5e_portfolio/live_demo.py": "807ea68a175dbbcf62a6f4dc35b1e0c1a5508b0871645c945f6c74c0840d2d6e",
+        "src/ur5e_portfolio/ik_experiment.py": "b880581698952af7d11445b75c048ab53036da47e458b1eb65d7698d07afbd0a",
+        "src/ur5e_portfolio/joint_tracking.py": "dca6bb02576682cb91be0a990e41964b6deea47008e192b7aa32107c896837b4",
+        "src/ur5e_portfolio/color_vision.py": "15b887bedc639219a1b14df39fd8773f8a23347eef830f02e08574872935f9ef",
+        "src/ur5e_portfolio/kinematics_experiment.py": "ab252eb3847d0c90ff0aae02e30cbe5aa2f361eb56a2272b824bd21b03cdf257",
+        "src/ur5e_portfolio/circular_sorting.py": "15c7f7e183f5f2940a79b32fbe159ec0db4c2cf8bbbff22a57a03177368bddef",
+        "src/ur5e_portfolio/approach_experiment.py": "3ddb901a2dab3eb34a62672c0c558845fb7447f1b5299f10e1046f677a659e0f"
+      },
+      "model_revision": "370c43965323c0944b433b202aac5058b5f907a9",
+      "limitations": [
+        "Classical baseline, not learned",
+        "Radially oriented squares; orientation is a scene assumption, not estimated",
+        "Ideal RGB-D ray image/depth; known calibration/dimensions",
+        "Annular TCP waypoints, not full-link collision-free planning",
+        "One prescribed IK angular branch; seam crossing uses long arcs",
+        "Physics checks do not validate a real robot"
+      ]
+    },
+    "results/circular_16/metrics.json": {
+      "success": true,
+      "maximum_xy_error_m": 0.0076562001552826706,
+      "counts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "contacts": {
+        "robot_table": 0,
+        "robot_nonselected_block": 0,
+        "robot_self": 0
+      },
+      "warnings": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "results/assembly_stage1/validation.json": {
+      "assembly_tests": 4,
+      "jacobian_regression_tests": 6,
+      "status": "passed",
+      "physical_trials": 5,
+      "scope": "stage 1-2 rigid-tool baseline; no compliant search or grasp"
+    },
+    "results/assembly_stage1/blocked/summary.json": {
+      "policy_state": "ABORT",
+      "reason": "load_limit_or_invalid_wrench",
+      "success": false,
+      "tip_m": [
+        -0.13399522371640996,
+        0.49192602130993834,
+        0.2504245390347412
+      ],
+      "xy_error_m": [
+        2.7762835900502214e-06,
+        -7.297869006167579e-05
+      ],
+      "peak_force_n": 5.2328570124680125,
+      "duration_s": 10.277999999999743,
+      "offset_mm": 0,
+      "physics_sampled_peak_force_n": 5.433177222684458,
+      "physics_sampled_peak_torque_nm": 0.5016544762618099,
+      "tilt_rad": 0.00010923795021556301,
+      "joint_velocity_norm_rad_s": 0.07999711871025904,
+      "warnings": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "timestep_s": 0.001,
+      "blocked": true,
+      "events": [
+        {
+          "time_s": 1.0050000000000001,
+          "state": "INSERT",
+          "reason": null
+        },
+        {
+          "time_s": 9.776000000000021,
+          "state": "ABORT",
+          "reason": "load_limit_or_invalid_wrench"
+        }
+      ],
+      "mujoco_version": "3.17.0",
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.18",
+      "source_sha256": {
+        "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+        "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+      },
+      "fixture": "rigid mounted peg; no grasp"
+    },
+    "results/assembly_stage1/center/summary.json": {
+      "policy_state": "DONE",
+      "reason": "encoder_depth",
+      "success": true,
+      "tip_m": [
+        -0.13399802601697602,
+        0.4919997356955367,
+        0.22492326516574362
+      ],
+      "xy_error_m": [
+        -2.6016976018006233e-08,
+        7.356955366577544e-07
+      ],
+      "peak_force_n": 0.8523054094443905,
+      "duration_s": 15.357999999996927,
+      "offset_mm": 0,
+      "physics_sampled_peak_force_n": 0.9005609172758545,
+      "physics_sampled_peak_torque_nm": 0.05523759619251308,
+      "tilt_rad": 1.1224313887980923e-05,
+      "joint_velocity_norm_rad_s": 0.0006839984391503214,
+      "warnings": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "timestep_s": 0.001,
+      "blocked": false,
+      "events": [
+        {
+          "time_s": 1.0050000000000001,
+          "state": "INSERT",
+          "reason": null
+        },
+        {
+          "time_s": 14.855999999997206,
+          "state": "DONE",
+          "reason": "encoder_depth"
+        }
+      ],
+      "mujoco_version": "3.17.0",
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.18",
+      "source_sha256": {
+        "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+        "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+      },
+      "fixture": "rigid mounted peg; no grasp"
+    },
+    "results/assembly_stage1/center_halfstep/summary.json": {
+      "policy_state": "DONE",
+      "reason": "encoder_depth",
+      "success": true,
+      "tip_m": [
+        -0.13399802822768722,
+        0.49199974033866334,
+        0.2249207120836068
+      ],
+      "xy_error_m": [
+        -2.8227687215442998e-08,
+        7.403386633186848e-07
+      ],
+      "peak_force_n": 0.8523054094443905,
+      "duration_s": 15.345500000007263,
+      "offset_mm": 0,
+      "physics_sampled_peak_force_n": 0.9005609172758545,
+      "physics_sampled_peak_torque_nm": 0.05523759619251308,
+      "tilt_rad": 1.098177163843563e-05,
+      "joint_velocity_norm_rad_s": 0.0006661569924484596,
+      "warnings": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "timestep_s": 0.0005,
+      "blocked": false,
+      "events": [
+        {
+          "time_s": 1.0054999999999448,
+          "state": "INSERT",
+          "reason": null
+        },
+        {
+          "time_s": 14.845000000006651,
+          "state": "DONE",
+          "reason": "encoder_depth"
+        }
+      ],
+      "mujoco_version": "3.17.0",
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.18",
+      "source_sha256": {
+        "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+        "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+      },
+      "fixture": "rigid mounted peg; no grasp"
+    },
+    "results/assembly_stage1/offset/summary.json": {
+      "policy_state": "ABORT",
+      "reason": "load_limit_or_invalid_wrench",
+      "success": false,
+      "tip_m": [
+        -0.1339965610391198,
+        0.4919430024616164,
+        0.25029478982307485
+      ],
+      "xy_error_m": [
+        -0.0029985610391198014,
+        -5.5997538383645296e-05
+      ],
+      "peak_force_n": 6.311404059002059,
+      "duration_s": 10.348999999999704,
+      "offset_mm": 3,
+      "physics_sampled_peak_force_n": 6.506003327644502,
+      "physics_sampled_peak_torque_nm": 0.5149407740634141,
+      "tilt_rad": 0.00010048729725370268,
+      "joint_velocity_norm_rad_s": 0.08111128249303208,
+      "warnings": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "timestep_s": 0.001,
+      "blocked": false,
+      "events": [
+        {
+          "time_s": 1.0050000000000001,
+          "state": "INSERT",
+          "reason": null
+        },
+        {
+          "time_s": 9.846999999999982,
+          "state": "ABORT",
+          "reason": "load_limit_or_invalid_wrench"
+        }
+      ],
+      "mujoco_version": "3.17.0",
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.18",
+      "source_sha256": {
+        "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+        "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+      },
+      "fixture": "rigid mounted peg; no grasp"
+    },
+    "results/assembly_stage1/offset_halfstep/summary.json": {
+      "policy_state": "ABORT",
+      "reason": "load_limit_or_invalid_wrench",
+      "success": false,
+      "tip_m": [
+        -0.13399629425071294,
+        0.4919434213352819,
+        0.25025451871432147
+      ],
+      "xy_error_m": [
+        -0.002998294250712935,
+        -5.557866471811446e-05
+      ],
+      "peak_force_n": 6.330568599359352,
+      "duration_s": 10.346000000001153,
+      "offset_mm": 3,
+      "physics_sampled_peak_force_n": 6.526601310866973,
+      "physics_sampled_peak_torque_nm": 0.5165918572489399,
+      "tilt_rad": 0.00010021543737615575,
+      "joint_velocity_norm_rad_s": 0.08107609279225589,
+      "warnings": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "timestep_s": 0.0005,
+      "blocked": false,
+      "events": [
+        {
+          "time_s": 1.0054999999999448,
+          "state": "INSERT",
+          "reason": null
+        },
+        {
+          "time_s": 9.845500000000541,
+          "state": "ABORT",
+          "reason": "load_limit_or_invalid_wrench"
+        }
+      ],
+      "mujoco_version": "3.17.0",
+      "numpy_version": "2.4.6",
+      "python_version": "3.11.18",
+      "source_sha256": {
+        "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+        "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+        "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+      },
+      "fixture": "rigid mounted peg; no grasp"
+    }
+  },
+  "input_sha256": {
+    "results/jacobian/summary.json": "98ad9cbdd42945d54ff8c644691ef8ebc9d9e4aa64a509c92829c268176d23b7",
+    "results/circular_8/summary.json": "32cb4f502ae407530253f067bca0fd3c330d0ae76e22a5e28aaf3b32b307599c",
+    "results/circular_8/metrics.json": "ade160a4337689500ae5a3c05d641f71daf8cead2816acaaefd6a527169270c0",
+    "results/circular_8/validation.json": "9261608821ef23fd1a9ce27815a9860bce282d7cc3b57a9294570e1b946fe18a",
+    "results/circular_16/summary.json": "a256076bb9bb7a128e68930821adc83b670b04667e44ba61f02deaaf671497c1",
+    "results/circular_16/metrics.json": "94e123d4f42195935c7e93c75240624171c0e47e71e32625a0e992cafc206202",
+    "results/assembly_stage1/validation.json": "0e09d8be6ea0220ff62d04d9a30b7e79890a367a31faf5634dc23765e02f7d83",
+    "results/assembly_stage1/blocked/summary.json": "a385854a933f1bb625ddcb19af29a814a0668c597885737014c456ba089ca340",
+    "results/assembly_stage1/center/summary.json": "41f4aaf0143127cd3b0c31631a737848aee2b2759a29486d3155a6048a17f1d2",
+    "results/assembly_stage1/center_halfstep/summary.json": "f66415c875a883bcb95f4cecd64f552b98246095bf3bba2ce36407bf444f82ef",
+    "results/assembly_stage1/offset/summary.json": "47bc9c8c15adf9dae5493e64f06bae04cfa360c0ae9e4ec19e29820f792f71c5",
+    "results/assembly_stage1/offset_halfstep/summary.json": "51f304fe8cc01674e7d891c7f8f932184a7d77962b9b10774ec5c4ce930bdf5c",
+    "src/ur5e_portfolio/assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+    "src/ur5e_portfolio/kinematics.py": "b4cf86c1562fe71ef4e935d821993ff87b0a87105b6468b2ce5309094cd4d2f2",
+    "src/ur5e_portfolio/color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+    "src/ur5e_portfolio/color_vision.py": "15b887bedc639219a1b14df39fd8773f8a23347eef830f02e08574872935f9ef",
+    "src/ur5e_portfolio/circular_sorting.py": "15c7f7e183f5f2940a79b32fbe159ec0db4c2cf8bbbff22a57a03177368bddef"
+  },
+  "documentation_revision_date": "2026-12-08"
+}

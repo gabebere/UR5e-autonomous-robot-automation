@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ur5e-reliable-manipulation"
+version = "0.1.0"
+description = "Measured, reliable robotic manipulation with a simulated UR5e"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+sim = ["mujoco>=3.17,<4", "matplotlib>=3.7,<4", "pillow>=9"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

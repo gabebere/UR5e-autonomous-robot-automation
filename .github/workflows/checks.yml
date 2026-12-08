@@ -1,0 +1,31 @@
+name: Project checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[sim]'
+      - run: python scripts/fetch_models.py
+      - run: python scripts/check_docs.py
+      - run: python -m unittest discover -s tests -v
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern
+      - run: latexmk -pdf -interaction=nonstopmode -halt-on-error UR5e_Technical_Report.tex
+        working-directory: docs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: technical-report
+          path: docs/UR5e_Technical_Report.pdf

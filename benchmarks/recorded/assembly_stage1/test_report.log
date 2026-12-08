@@ -1,0 +1,168 @@
+test_blocked_socket_never_reports_success (test_assembly.AssemblyTests.test_blocked_socket_never_reports_success) ... ok
+test_centered_insertion_and_offset_stop (test_assembly.AssemblyTests.test_centered_insertion_and_offset_stop) ... ok
+test_socket_is_empty_and_has_four_walls (test_assembly.AssemblyTests.test_socket_is_empty_and_has_four_walls) ... ok
+test_static_gravity_compensation_at_multiple_orientations (test_assembly.AssemblyTests.test_static_gravity_compensation_at_multiple_orientations) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.465s
+
+OK
+{
+  "policy_state": "ABORT",
+  "reason": "load_limit_or_invalid_wrench",
+  "success": false,
+  "tip_m": [
+    -0.13399522371640996,
+    0.49192602130993834,
+    0.2504245390347412
+  ],
+  "xy_error_m": [
+    2.7762835900502214e-06,
+    -7.297869006167579e-05
+  ],
+  "peak_force_n": 5.2328570124680125,
+  "duration_s": 10.277999999999743,
+  "offset_mm": 0.0,
+  "physics_sampled_peak_force_n": 5.433177222684458,
+  "physics_sampled_peak_torque_nm": 0.5016544762618099,
+  "tilt_rad": 0.00010923795021556301,
+  "joint_velocity_norm_rad_s": 0.07999711871025904,
+  "warnings": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "timestep_s": 0.001,
+  "blocked": true,
+  "events": [
+    {
+      "time_s": 1.0050000000000001,
+      "state": "INSERT",
+      "reason": null
+    },
+    {
+      "time_s": 9.776000000000021,
+      "state": "ABORT",
+      "reason": "load_limit_or_invalid_wrench"
+    }
+  ],
+  "mujoco_version": "3.17.0",
+  "numpy_version": "2.4.6",
+  "python_version": "3.11.18",
+  "source_sha256": {
+    "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+    "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+    "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+  },
+  "fixture": "rigid mounted peg; no grasp"
+}
+{
+  "policy_state": "DONE",
+  "reason": "encoder_depth",
+  "success": true,
+  "tip_m": [
+    -0.13399802601697602,
+    0.4919997356955367,
+    0.22492326516574362
+  ],
+  "xy_error_m": [
+    -2.6016976018006233e-08,
+    7.356955366577544e-07
+  ],
+  "peak_force_n": 0.8523054094443905,
+  "duration_s": 15.357999999996927,
+  "offset_mm": 0.0,
+  "physics_sampled_peak_force_n": 0.9005609172758545,
+  "physics_sampled_peak_torque_nm": 0.05523759619251308,
+  "tilt_rad": 1.1224313887980923e-05,
+  "joint_velocity_norm_rad_s": 0.0006839984391503214,
+  "warnings": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "timestep_s": 0.001,
+  "blocked": false,
+  "events": [
+    {
+      "time_s": 1.0050000000000001,
+      "state": "INSERT",
+      "reason": null
+    },
+    {
+      "time_s": 14.855999999997206,
+      "state": "DONE",
+      "reason": "encoder_depth"
+    }
+  ],
+  "mujoco_version": "3.17.0",
+  "numpy_version": "2.4.6",
+  "python_version": "3.11.18",
+  "source_sha256": {
+    "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+    "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+    "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+  },
+  "fixture": "rigid mounted peg; no grasp"
+}
+{
+  "policy_state": "ABORT",
+  "reason": "load_limit_or_invalid_wrench",
+  "success": false,
+  "tip_m": [
+    -0.1339965610391198,
+    0.4919430024616164,
+    0.25029478982307485
+  ],
+  "xy_error_m": [
+    -0.0029985610391198014,
+    -5.5997538383645296e-05
+  ],
+  "peak_force_n": 6.311404059002059,
+  "duration_s": 10.348999999999704,
+  "offset_mm": 3,
+  "physics_sampled_peak_force_n": 6.506003327644502,
+  "physics_sampled_peak_torque_nm": 0.5149407740634141,
+  "tilt_rad": 0.00010048729725370268,
+  "joint_velocity_norm_rad_s": 0.08111128249303208,
+  "warnings": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+  },
+  "timestep_s": 0.001,
+  "blocked": false,
+  "events": [
+    {
+      "time_s": 1.0050000000000001,
+      "state": "INSERT",
+      "reason": null
+    },
+    {
+      "time_s": 9.846999999999982,
+      "state": "ABORT",
+      "reason": "load_limit_or_invalid_wrench"
+    }
+  ],
+  "mujoco_version": "3.17.0",
+  "numpy_version": "2.4.6",
+  "python_version": "3.11.18",
+  "source_sha256": {
+    "assembly.py": "fb9c887ebfa77dff3156df3e26b3177a830821720460eeee186ad1c4676a7283",
+    "color_sorting.py": "0722370bce2c2b30f807a5762f66b2cc9d6406ffeca1b0c8abaa54d9bdd0b776",
+    "pick_place.py": "d8655765eb782884e182bdd1805c9526a6a3bb5b8d4de20c5cebd6255d912240"
+  },
+  "fixture": "rigid mounted peg; no grasp"
+}
