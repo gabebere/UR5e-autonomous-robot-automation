@@ -1,25 +1,42 @@
-# UR5e — Autonomous Robot Automation
+# Project instructions
 
-Build an engineering portfolio demonstrating reliable manipulation, closed-loop
-control, motion planning, and autonomous recovery. Explain mathematical choices
-and limitations so Gabriel can understand and defend the work in interviews.
+Build and test one useful increment at a time.
+Use SI units and define each coordinate frame.
+Explain the controller, actuator interface, and sensing assumptions.
+Separate project code from imported models and simulator services.
+Do not invent results or claim that simulation proves hardware performance.
 
-- Deliver the smallest functioning increment, validate it, then add complexity.
-- Use SI units; document coordinate frames, actuator semantics, and assumptions.
-- Attribute external models and algorithms. Separate framework capabilities from
-  original implementation and measured contributions. Never invent results.
-- Keep project documentation in README.md and contributor instructions here.
-  Add documentation files only when these become impractical.
-- Keep simulation, algorithms, skills, and experiments separate as they emerge;
-  avoid empty abstractions and speculative modules.
-- Test mathematical properties and physical behavior, including failure cases.
-  Report what ran, what passed, and what remains unverified.
-- Record dependency versions, model revisions, configurations, seeds, raw data,
-  and source revisions for published experiments. Report failures and uncertainty.
-- Inspect Git status before edits; preserve unrelated work. Use focused commits,
-  feature branches, and reviewable pull requests once a remote exists. Run relevant
-  checks before committing. Never force push or rewrite shared history by default.
-- Implement classical baselines before imitation learning or reinforcement
-  learning. Treat ROS 2 and other platforms as later integrations.
-- Do not equate simulator stability with real-world accuracy. Explicitly examine
-  contacts, friction, actuator limits, integration timestep, and sensing assumptions.
+## Documentation language
+
+Use ASD-STE100 Simplified Technical English writing principles.
+Use active voice and American English spelling.
+Use one topic in each sentence and paragraph.
+Use at most 20 words in a procedural sentence.
+Use at most 25 words in a descriptive sentence.
+Use one instruction in each procedural step.
+Define each abbreviation before use.
+Use the technical nouns in `docs/terminology.csv` consistently.
+Keep required robotics terms. Do not replace them with vague words.
+Do not claim full STE compliance without a complete dictionary and grammar audit.
+Run `python scripts/check_docs.py` after document changes.
+
+## Files and Git
+
+Keep setup and use instructions in README.md.
+Keep detailed theory, evidence, and limits in the LaTeX report.
+Do not create duplicate Markdown documents.
+Check Git status before edits. Preserve unrelated changes.
+Use focused commits, branches, and pull requests.
+Do not rewrite shared history or force push.
+Update the report source and PDF together.
+Keep generated run data in `results/`.
+Keep selected published evidence in `benchmarks/recorded/`.
+Do not commit credentials, environments, or downloaded model files.
+
+## Verification
+
+Run the checks that apply to each change.
+Report passed, failed, and skipped checks separately.
+Record versions, model revision, configuration, seeds, and source hashes.
+Check contact forces, friction, limits, and timestep sensitivity.
+Implement a classical baseline before a learned controller.

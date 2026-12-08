@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "python": "3.12.16",
+  "mujoco": "3.17.0",
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": [
+    "assembly",
+    "jacobian",
+    "forward kinematics",
+    "trajectory"
+  ],
+  "not_run": "Full suite and GitHub Actions; no native viewer confirmation",
+  "documentation": "Sentence and terminology checks pass; full STE audit pending"
+}

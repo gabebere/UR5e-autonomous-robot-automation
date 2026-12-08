@@ -1,0 +1,7 @@
+{
+  "assembly_tests": 4,
+  "jacobian_regression_tests": 6,
+  "status": "passed",
+  "physical_trials": 5,
+  "scope": "stage 1-2 rigid-tool baseline; no compliant search or grasp"
+}

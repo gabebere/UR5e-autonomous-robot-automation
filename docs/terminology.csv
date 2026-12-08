@@ -1,0 +1,17 @@
+term,definition,avoid
+joint position,Angle of a revolute joint in radians,joint location
+joint position servo,Actuator control that follows a requested joint position,custom torque controller
+Cartesian controller,Control that uses tool position and orientation errors,robot intelligence
+forward kinematics,Calculation of a tool pose from joint positions,forward dynamics
+geometric Jacobian,Matrix that maps joint velocity to tool velocity,Jacobian of Euler angles
+TCP,Tool center point used as the motion reference,end-effector center
+pose,Position and orientation in a specified frame,position when orientation is included
+wrench,Force and torque about a specified point,force when torque is also included
+force/torque sensor,Sensor that measures a wrench at its mounting interface,virtual detector
+load stop,State transition after a load threshold is exceeded,guaranteed safe stop
+insertion depth,Distance of the peg tip below the socket rim,bottom seating
+rigidly mounted peg,Peg fixed to the wrist for the insertion test,grasped peg
+ray camera,Image acquisition from collision-surface ray intersections,photorealistic RGB-D camera
+RGB-D,Color image and depth image from the same view,camera ground truth
+prescribed route,Route computed from a fixed geometric rule,global collision-free planner
+admittance control,Control that adjusts motion from a measured wrench,implemented insertion search
