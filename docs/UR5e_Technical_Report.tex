@@ -1,0 +1,498 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\urlstyle{same}
+\DeclareMathAlphabet{\mathsf}{OT1}{cmss}{m}{n}
+\definecolor{accent}{HTML}{164E63}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={Reliable Robotic Manipulation: Implementation and Evidence},
+ pdfauthor={Gabriel Berezovsky}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.17}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{UR5e | Reliable Robotic Manipulation}}
+\fancyhead[R]{\small Technical report}
+\fancyfoot[L]{\footnotesize Gabriel Berezovsky}
+\fancyfoot[R]{\footnotesize\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\status}[1]{\textbf{\textcolor{accent}{#1}}}
+\begin{document}
+
+{\LARGE\bfseries Reliable Robotic Manipulation}\\[4pt]
+{\large Closed-loop control, image-guided sorting, and a force-monitored insertion baseline}\\[7pt]
+{\normalsize Gabriel Berezovsky \hfill 7 December 2026}\\
+\textcolor{accent}{Implementation and evidence snapshot | UR5e + Robotiq 2F-85 | MuJoCo}
+
+\section*{1\quad Purpose and contribution}
+This project develops a simulated manipulation application around an imported
+UR5e arm and two-finger gripper. The implemented progression covers independent
+kinematics, Cartesian feedback control, physical pick-and-place, image-guided
+colour stacking, a full-circle tabletop scene, and an initial insertion
+experiment. The objective is to understand, implement and evaluate robotic
+behaviour with a clear boundary between application code and simulator services.
+
+\status{Current result.} Two saved seed-0 circular sorting trials completed with
+eight and sixteen blocks. A rigid-tool insertion baseline reaches its requested
+depth when aligned and aborts with an upward retreat command when offset or
+obstructed. These are deterministic demonstrations and selected verification
+checks, not a statistical reliability benchmark or a real-hardware validation.
+
+\subsection*{What the project implements versus what it imports}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}Y@{}}
+\toprule
+Component & Provenance and responsibility\\
+\midrule
+Arm and gripper models & Menagerie MJCF assets: geometry, inertial properties,
+joint/link structure, gripper mechanism, and model actuator settings~\cite{menagerie}.\\
+Physics and sensor computation & MuJoCo: rigid-body dynamics, constraints,
+contact/friction response, integration and simulated measurements~\cite{mjcf}.\\
+Kinematics and Cartesian control & Project NumPy implementation of forward
+kinematics, a geometric Jacobian, TCP correction and damped least-squares feedback.\\
+Perception and task behaviour & Project ray-camera wrapper, colour/depth
+segmentation, task state machines, scripted routes and verification decisions.\\
+Insertion and evaluation & Project fixture construction, wrench compensation,
+load-stop logic, experiment logging, tests and outcome scoring.\\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Scope of the engineering claim}
+The contribution is implementation, integration and measured evaluation of
+established methods. It is not a new kinematics algorithm, physics engine,
+robot design, custom joint torque controller or trained manipulation policy.
+No neural network, reinforcement learning, VLA or LLM is currently in the
+execution loop. Compliant insertion search remains planned.
+
+\smallskip
+\textbf{Reading guide.} Pages 2--3 explain the control mathematics; page 4 covers
+perception and sorting; pages 5--6 describe insertion and its results; pages 7--8
+record validation limits, next steps and reproduction details.
+
+\newpage
+\section*{2\quad Kinematic model and Jacobian}
+\subsection*{Frames, joint variables and forward kinematics}
+The arm has six revolute joints,
+$q=[q_1,\ldots,q_6]^\mathsf{T}$, measured in radians. A homogeneous transform
+maps coordinates from one frame to another:
+\begin{equation}
+{}^{W}T_E(q)=
+\begin{bmatrix}{}^{W}R_E(q)&{}^{W}p_E(q)\\0&1\end{bmatrix},
+\qquad
+{}^{W}p={}^WR_E\,{}^Ep+{}^Wp_E.
+\end{equation}
+The implementation composes fixed link transforms and rotations about the
+joint axes transcribed from the imported MJCF. It is an independent numerical
+calculation using shared model geometry, not a separately identified physical
+model or a manufacturer-calibrated DH parameter set.
+
+For a tool offset $r_E$ expressed in the attachment frame,
+\begin{equation}
+p_{\mathrm{TCP}}=p_E+R_Er_E.
+\end{equation}
+The gripper TCP offset is $[0,0,0.1558]^\mathsf{T}$ m; the insertion peg tip
+uses $[0,0,0.2058]^\mathsf{T}$ m. In the circular scene, a world translation
+$[0,0,0.18]^\mathsf{T}$ m accounts for the robot being mounted on the tabletop.
+That constant translation changes position but not the Jacobian.
+
+\subsection*{Instantaneous velocity relationship}
+The geometric Jacobian maps joint velocity to linear and angular velocity:
+\begin{equation}
+\begin{bmatrix}v\\\omega\end{bmatrix}
+=J(q)\dot q,\qquad
+J(q)=
+\begin{bmatrix}
+J_{v,1}&J_{v,2}&\cdots&J_{v,6}\\
+J_{\omega,1}&J_{\omega,2}&\cdots&J_{\omega,6}
+\end{bmatrix}\in\mathbb{R}^{6\times6}.
+\end{equation}
+Each displayed block-column contains three components. For revolute joint $i$,
+with its axis $a_i$ and origin $o_i$ both expressed in world coordinates,
+\begin{equation}
+J_{v,i}=a_i\times(p_E-o_i),\qquad J_{\omega,i}=a_i.
+\end{equation}
+The first three rows have units m/rad; the last three have units rad/rad.
+$\omega$ is a spatial angular-velocity vector, not a vector of Euler-angle
+derivatives. The Jacobian depends on configuration and is recalculated at
+feedback updates.
+
+\subsection*{Moving the Jacobian to the tool tip}
+Let $r_W=R_Er_E$. Rigid-body velocity gives
+\begin{equation}
+v_{\mathrm{TCP}}=v_E+\omega\times r_W,\qquad
+J_{v,\mathrm{TCP}}=J_{v,E}-[r_W]_\times J_\omega.
+\end{equation}
+Here $[r_W]_\times x=r_W\times x$. This offset correction is essential:
+rotating the wrist can move the peg tip even if the attachment point barely
+translates.
+
+\subsection*{Verification evidence}
+The saved Jacobian experiment contains 103 configurations (100 seeded random
+cases and three named poses). Maximum absolute disagreement with MuJoCo was
+$7.77\times10^{-16}$ m/rad for the linear block and
+$1.44\times10^{-15}$ for the angular block. Central finite differences with a
+$10^{-6}$ rad step disagreed by at most $2.50\times10^{-10}$ m/rad and
+$2.82\times10^{-10}$, respectively.
+
+These checks establish agreement with the imported geometry and numerical
+derivatives. They do not establish real-robot calibration accuracy.
+
+\newpage
+\section*{3\quad Closed-loop motion and actuator semantics}
+\subsection*{Two different control layers}
+The application requests Cartesian motion; the imported joint servos execute
+joint-position targets. With the model's direct, unit-gear transmissions, the
+actuator behaviour is a bounded position PD servo~\cite{mjcf}:
+\begin{equation}
+\tau_i=\operatorname{clip}\!\left(
+k_{p,i}(q_{\mathrm{cmd},i}-q_i)-k_{v,i}\dot q_i,
+\tau_{i,\min},\tau_{i,\max}\right).
+\end{equation}
+Those gains and actuator force limits originate in the imported model.
+The project does not implement the robot's commercial internal controller.
+MuJoCo computes the resulting movement and contact response. Conceptually,
+\begin{equation}
+M(q)\ddot q+c(q,\dot q)+g(q)
+=\tau_{\mathrm{act}}+J_c^\mathsf{T}f_c+\tau_{\mathrm{other}}.
+\end{equation}
+This equation describes the simulator's role; the project does not independently
+implement a rigid-body dynamics solver.
+
+\subsection*{Project Cartesian feedback law}
+Position error and world-frame orientation error are
+\begin{equation}
+e_p=p_d-p,\qquad e_R=\operatorname{rotvec}(R_dR^\mathsf{T}).
+\end{equation}
+The proportional velocity requests are norm-limited:
+\begin{equation}
+v_d=\operatorname{sat}_{0.08}(3e_p),\qquad
+\omega_d=\operatorname{sat}_{0.3}(3e_R).
+\end{equation}
+The limits are in m/s and rad/s, respectively. A characteristic length
+$\ell=0.3$ m weights orientation relative to translation:
+\begin{equation}
+\widetilde J=
+\begin{bmatrix}J_{v,\mathrm{TCP}}\\\ell J_\omega\end{bmatrix},
+\qquad
+\widetilde v=
+\begin{bmatrix}v_d\\\ell\omega_d\end{bmatrix},
+\qquad
+\dot q^*=
+\widetilde J^\mathsf{T}
+\left(\widetilde J\widetilde J^\mathsf{T}+\lambda^2I\right)^{-1}
+\widetilde v,\quad \lambda=0.02.
+\end{equation}
+Under this scaling $\lambda$ has the corresponding m/rad scale. Damping keeps
+the solve bounded near singular configurations but sacrifices exact tracking;
+it is not a guarantee that every target can be reached.
+
+The joint-velocity request is uniformly scaled to
+$\|\dot q^*\|_\infty\leq0.4$ rad/s. With a nominal 10 ms update interval,
+\begin{equation}
+q_{\mathrm{cmd},k+1}
+=\operatorname{clip}\!\left(q_{\mathrm{cmd},k}+0.01\dot q^*,
+q_{\min}^{*},q_{\max}^{*}\right),
+\end{equation}
+where the clipping interval intersects joint limits, actuator command limits,
+and $[q_k-0.15,\ q_k+0.15]$ rad. The lead bound limits how far the requested
+position can pull ahead of the measured joint position.
+
+\subsection*{What feedback error means here}
+Tracking error arises from actuator dynamics, gravity, contact, numerical
+integration and a moving reference; no artificial error signal is needed for
+these effects. Separate experiments can deliberately inject disturbances or
+sensor noise. The colour camera and assembly wrench in the reported examples
+remain idealized. Command-rate limits do not prove bounds on actual speed,
+contact force or stopping distance.
+
+\newpage
+\section*{4\quad Image-guided manipulation and circular sorting}
+\subsection*{What the camera does}
+The project casts rays using MuJoCo collision geometry and forms RGB and
+optical-depth arrays. RGB comes from surface albedo with a fixed exposure
+factor; depth is ideal. This is a custom image acquisition pipeline using
+simulator ray intersections, not a photorealistic renderer or a measured
+RGB-D noise model. Geometric hit IDs stay inside acquisition.
+
+The circular scene uses a $480\times480$ camera at world position
+$[0,0,1.5]^\mathsf{T}$ m, looking downward with a $70^\circ$ vertical field of
+view. Calibrated pinhole unprojection converts depth to world points.
+Hue thresholds and connected colour/depth regions identify visible horizontal
+block tops. Known block dimensions, $36\times36\times40$ mm, supply the centre
+offset below the top. Hidden blocks must be exposed before being detected.
+
+\subsection*{Task execution and physical grasping}
+The supervisor chooses a visible block, approaches, closes the gripper, lifts,
+transports, releases and reobserves. Pad contact-force and finger-opening
+observations support grasp checks; visual agreement with the requested
+placement supports progress updates. Blocks are free bodies: transport and
+stacking use simulated contact and friction, not object attachment welds.
+
+The circular table has radius 0.78 m and top height 0.18 m. Initial block
+locations occupy a ring near radius 0.48 m; colour destinations are at radius
+0.65 m. The sixteen-block setup starts eight mixed-colour two-block pairs.
+Initial square-block yaw follows the known radial arrangement; arbitrary yaw
+estimation has not been implemented.
+
+Transit raises the TCP to world $z=0.52$ m and follows sampled annular arcs.
+The chosen angular branch can take the long way around the robot. This is a
+conservative prescribed route, not a globally optimal or full-link
+collision-free motion planner.
+
+\begin{center}
+\includegraphics[width=.485\linewidth]{figures/circular_initial.png}\hfill
+\includegraphics[width=.485\linewidth]{figures/circular_final.png}\\[-1pt]
+{\footnotesize Left: initial visible surfaces. Right: final four colour stacks.
+These are ray-camera observations, not photographs.}
+\end{center}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Seed-0 case & Moves & Time (s) & Stacks & Worst XY (mm)\\
+\midrule
+8 loose blocks & 8 & 404.732 & $4\times2$ & 1.223\\
+16 blocks in mixed pairs & 16 & 770.172 & $4\times4$ & 7.656\\
+\bottomrule
+\end{tabularx}
+{\small Both passed the existing 10 mm XY / 5 mm height criteria, with correct
+colour, support contact, quiet motion and at least 2 s of final stability.
+Logged robot/table, robot/nonselected-block and robot/self contact counters,
+joint-limit violation samples and simulator warnings were zero. Intended
+grasp/support contacts are not counted as failures.}
+
+\newpage
+\section*{5\quad Rigid-tool insertion baseline}
+\subsection*{Fixture geometry and objective}
+The initial assembly experiment isolates contact response from grasping.
+An 80 g rectangular peg is rigidly mounted to the wrist, while the gripper
+remains open. The peg cross-section is $12\times16$ mm and its physical length
+is 50 mm. Its centre is 180.8 mm along the attachment-frame $+z$ axis and
+its tip is 205.8 mm along that axis.
+
+Four solid box walls define an actual $13\times17$ mm opening: clearance is
+1 mm total, or 0.5 mm per side, along each axis. Socket rim height is
+$z=0.24$ m. The controller is given nominal XY
+$[-0.133998,\ 0.491999]^\mathsf{T}$ m. The evaluator alone knows the displaced
+socket position. The blocked condition adds a solid obstruction at the rim.
+
+The reference approaches 25 mm above the rim and then descends at 3 mm/s
+toward a depth of 15 mm. The policy declares DONE after encoder-derived tip
+depth exceeds 14 mm continuously for more than 0.5 s.
+\textbf{This verifies insertion depth, not bottom seating, mechanical
+engagement, a physical grasp, release or self-support of a finished assembly.}
+
+\subsection*{Wrist sensing and gravity compensation}
+MuJoCo computes a force/torque measurement across the tool's parent--child
+mounting interface, expressed in the sensor frame~\cite{mjcf}.
+The sensor covers the peg subtree only, not the gripper payload. For
+$R_{WS}$ mapping sensor coordinates into world coordinates, the implementation
+uses
+\begin{align}
+\widehat f_{\mathrm{ext}}^W
+  &=-\left(R_{WS}f_{\mathrm{raw}}^S+mg^W\right),\\
+\widehat\tau_{\mathrm{ext},S}^W
+  &=-\left(R_{WS}\tau_{\mathrm{raw}}^S+
+     r_{\mathrm{COM}}^W\times mg^W\right),\\
+r_{\mathrm{COM}}^W&=R_{WS}[0,0,0.1808]^\mathsf{T}\ \mathrm{m}.
+\end{align}
+These signs reproduce the present implementation and its static compensation
+checks. Accelerational/inertial residuals remain: gravity subtraction is not
+full dynamic force compensation. A broader known-wrench calibration should
+precede force regulation.
+
+Torque is about the sensor mount. It is not torque about the peg tip:
+$\tau_{\mathrm{tip}}=\tau_S-r_{S\rightarrow\mathrm{tip}}\times f$
+for the same external wrench expressed in a common frame. The existing stop
+uses mount torque directly.
+
+\subsection*{Load intervention and termination}
+After a 1 s settling interval, any of the following requests an upward
+15 mm retreat and latches ABORT:
+\[
+|\widehat f_z|>10\ \mathrm{N},\qquad
+\|\widehat f_{xy}\|_2>5\ \mathrm{N},\qquad
+\|\widehat\tau_S\|_2>0.5\ \mathrm{N\,m}.
+\]
+Wrench monitoring runs at the physics cadence; Cartesian reference updates
+are approximately 100 Hz. A 25 s task timeout also aborts. The implementation
+does not yet filter the wrench, search for alignment or retry an insertion.
+The thresholds initiate intervention; they do not guarantee that actual loads
+remain below those values. Monitoring is not active during initial settling
+or latched terminal states.
+
+\newpage
+\section*{6\quad Insertion results and numerical sensitivity}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+Condition & Step (ms) & Time (s) & Peak $|f|$ (N) & Peak $|\tau_S|$ (Nm)\\
+\midrule
+Centred: depth reached & 1.0 & 15.358 & 0.901 & 0.055\\
+3 mm XY offset: abort & 1.0 & 10.349 & 6.506 & 0.515\\
+Blocked opening: abort & 1.0 & 10.278 & 5.433 & 0.502\\
+Centred: depth reached & 0.5 & 15.346 & 0.901 & 0.055\\
+3 mm XY offset: abort & 0.5 & 10.346 & 6.527 & 0.517\\
+\bottomrule
+\end{tabularx}
+{\small Time includes the runner's approximately 0.5 s post-terminal
+observation. Force and torque peaks are norms sampled at the physics cadence,
+including startup/inertial residuals. They are not peak axial force alone.
+All seven simulator-warning counters were zero in these five trials.}
+
+\begin{center}
+\includegraphics[width=.91\linewidth,height=.47\textheight,keepaspectratio]{figures/assembly_baseline.png}\\
+{\footnotesize Logged tip depth, world axial force and mount torque at the
+approximately 100 Hz trace cadence. The table reports higher-rate peaks.}
+\end{center}
+
+The centred trial reaches approximately 15.08 mm depth. The offset and blocked
+trials encounter the rim/obstruction and trigger the torque criterion before
+the 10 N axial-force criterion. A force applied at the peg produces a mount
+moment through its lever arm, so torque can be decisive even at modest
+resultant force. Reported torque peaks exceed 0.5 Nm; that overshoot must not
+be hidden by calling the threshold a guaranteed safety bound.
+
+Reducing the timestep preserves the centred/offset terminal outcomes in these
+cases. It does not establish convergence for every contact configuration.
+Failure runs end with the tip above the rim, but still moving upward:
+the runner does not demonstrate a fully settled final retreat pose.
+
+Independent scoring checks true tip XY/depth/tilt, residual joint velocity,
+obstruction configuration, warnings and policy state. It is a useful initial
+check, not full peg-corner clearance, bottom contact or released-part scoring.
+Only one fixed initial configuration was used per listed condition.
+
+\newpage
+\section*{7\quad Verification, limitations and next experiments}
+\subsection*{What has been checked}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}Y@{}}
+\toprule
+Evidence & Scope\\
+\midrule
+Kinematic experiment & 103 saved Jacobian cases, finite differences and
+MuJoCo agreement; see page 2.\\
+Circular milestone & Historical selection of 80 checks passed with zero
+failures, errors or skips. Three long pre-existing tabletop tests were not
+repeated in that selection.\\
+Assembly milestone & Four new tests passed: socket opening, static wrench
+compensation at three orientations, centred/offset physical outcomes and
+blocked-opening abort. Six Jacobian regression tests also passed.\\
+Numerical sensitivity & Centred and offset insertion were repeated at 0.5 ms;
+five total assembly trials are reported on page 6.\\
+\bottomrule
+\end{tabularx}
+These counts refer to different milestone selections with overlap. They must
+not be summed into a claim of 90 unique tests or a complete current-suite run.
+This report uses saved results and source inspection; it does not rerun the
+entire historical simulation campaign.
+
+\subsection*{Important limits of the present system}
+\begin{itemize}
+\item \textbf{Perception:} ideal optical depth, flat colour, calibrated camera,
+known block dimensions and structured yaw. No arbitrary-pose estimator or
+real-camera validation is available.
+\item \textbf{Planning:} prescribed routes and monitored outcomes, not
+general full-link/held-object collision-checked planning or optimal scheduling.
+\item \textbf{Insertion:} rigid tool, fixed orientation, nominal fixture prior,
+position descent and load-stop only. No compliant search, grasp slip handling,
+timestamp/dropout model or continuous certified safety supervisor.
+\item \textbf{Evidence:} deterministic seed-0 sorting examples and a small
+insertion set. No held-out success-rate estimate, real-time guarantee,
+manufacturing-tolerance qualification or sim-to-real claim is supported.
+\item \textbf{Reproducibility:} saved configurations, traces, tests and source
+hashes exist, but the project source remains untracked with no configured Git
+remote at the report snapshot. Dependency bounds are not a full lockfile.
+\end{itemize}
+
+\subsection*{Next implementation: force-responsive alignment}
+The planned outer-loop admittance controller adjusts Cartesian references
+using contact feedback while retaining the existing joint position servos:
+\begin{equation}
+M_a\dot v+D_av+K_a(x-x_{\mathrm{ref}})
+=f_{\mathrm{ext}}-f_{\mathrm{target}}.
+\end{equation}
+This equation is a design direction, \textbf{not implemented functionality}.
+Before tuning, strengthen known-wrench calibration, sensor validity handling,
+terminal unloading and independent geometric scoring. Then add bounded planar
+search, progress-based jam detection, retract/retry and appropriate
+anti-windup/reference limits.
+
+Compare the new method with the position baseline using identical conditions.
+The proposed first matrix is 20 held-out seeds, four lateral-offset levels
+and two controllers (160 trials), with separate development seeds.
+Report completion and false-success fractions, confidence intervals, load
+peaks, failures/timeouts and completion time. Only after that should camera
+pose estimation, physically grasped parts and obstacle-rich workcells be added.
+
+\newpage
+\section*{8\quad Reproduction and evidence map}
+\subsection*{Environment and external assets}
+Recorded experiments use Python 3.11.18, MuJoCo 3.17.0 and NumPy 2.4.6.
+The Menagerie asset revision recorded by the kinematics experiment is
+\begin{center}
+\code{370c43965323c0944b433b202aac5058b5f907a9}
+\end{center}
+Use the project's \code{ur5e} Conda environment and installed editable package.
+The model files must be present under \code{vendor/mujoco_menagerie}.
+Consult the project README for installation and asset attribution.
+
+\subsection*{Representative commands}
+Run from the repository root; use ordinary Python for the managed macOS viewer:
+\begin{verbatim}
+conda activate ur5e
+python -m ur5e_portfolio.circular_sorting --viewer \
+    --blocks 16 --seed 0 --speed 2
+python -m ur5e_portfolio.assembly --viewer
+python -m ur5e_portfolio.assembly --viewer --offset-mm 3
+python -m ur5e_portfolio.assembly --blocked \
+    --output results/assembly_blocked
+python -m unittest discover -s tests -p test_assembly.py -v
+\end{verbatim}
+Viewer speed changes pacing, not physical timestep or control limits.
+Live runs are not the saved benchmark records, and native GUI execution of
+the new assembly scene has not been visually confirmed by this report.
+
+\subsection*{Source and result locations}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}Y@{}}
+\toprule
+Role & Repository-relative path\\
+\midrule
+Kinematics and mapping & \code{src/ur5e_portfolio/kinematics.py};
+\code{src/ur5e_portfolio/simulation.py}\\
+Cartesian servo and perception & \code{src/ur5e_portfolio/color_sorting.py};
+\code{src/ur5e_portfolio/color_vision.py}\\
+Circular task & \code{src/ur5e_portfolio/circular_sorting.py}\\
+Insertion fixture and monitor & \code{src/ur5e_portfolio/assembly.py}\\
+Kinematic evidence & \code{results/jacobian/summary.json}\\
+Sorting evidence & \code{results/circular_8/};
+\code{results/circular_16/}\\
+Insertion evidence & \code{results/assembly_stage1/};
+\code{tests/test_assembly.py}\\
+\bottomrule
+\end{tabularx}
+This report's source package includes its figures and a compact evidence
+snapshot with input-file hashes. Raw time histories remain in the experiment
+directories and the assembly milestone archive. Compile the source from the
+directory containing this file so that the relative \code{figures/} paths resolve.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{menagerie} Google DeepMind, \emph{MuJoCo Menagerie}.
+\url{https://github.com/google-deepmind/mujoco_menagerie}.
+Robot/gripper assets are externally authored; see each model's README and license.
+\bibitem{mjcf} MuJoCo, \emph{MJCF XML Reference}, actuator/position and
+sensor/force--torque sections.
+\url{https://mujoco.readthedocs.io/en/stable/XMLreference.html}.
+External documentation consulted 7 December 2026; implementation checked against
+the installed model and saved MuJoCo 3.17.0 results.
+\end{thebibliography}
+\end{document}
