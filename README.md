@@ -24,10 +24,9 @@ We do not claim a custom torque controller or a learned policy.
 - [Report source (LaTeX)](docs/UR5e_Technical_Report.tex)
 - [Technical terms](docs/terminology.csv)
 
-The README and report use ASD-STE100 writing principles.
-Use short sentences, active voice, and one technical term for each item.
+The report explains the project goals, methods, equations, measured results, and remaining limitations.
+Before-and-after views and stack close-ups show how the blocks were organized.
 The term list defines the robotics vocabulary.
-A complete dictionary audit is pending. Do not claim certified STE compliance.
 
 ## Install
 
