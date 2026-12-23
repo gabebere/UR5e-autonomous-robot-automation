@@ -12,7 +12,9 @@ Use ASD-STE100 Simplified Technical English writing principles.
 Use active voice and American English spelling.
 Use one topic in each sentence and paragraph.
 Use at most 20 words in a procedural sentence.
-Use at most 25 words in a descriptive sentence.
+Use short descriptive sentences. Allow more words when an explanation needs them.
+The report must explain methods and equations in plain technical English.
+Do not include a writing-method or language-compliance section in the report.
 Use one instruction in each procedural step.
 Define each abbreviation before use.
 Use the technical nouns in `docs/terminology.csv` consistently.

@@ -1,0 +1,29 @@
+{
+  "blocks": 8,
+  "seed": 0,
+  "success": true,
+  "image_type": "MuJoCo ray intersections, flat albedo and directional lighting",
+  "purpose": "Documentation only; not additional policy sensors",
+  "state": "Full final qpos/qvel/ctrl from a fresh verified physical trial",
+  "time_s": 404.73199999734123,
+  "camera_assumptions": "Perspective pinhole, no lens distortion",
+  "image_sha256": {
+    "circular_8_initial_oblique.png": "4f60ba27c259fd0a2c2367b35236c457952f2cc24dbca2fcb019e3cfd3eb7c42",
+    "circular_8_final_oblique.png": "abe8e1cbdc180cdb1a60feb39060c69f73beddedb61cdd83226ec5fce599c315",
+    "circular_8_red_closeup.png": "49594d99590f6b8168ef5f001badd42264e22dcb53c760a029930125ec19c03a",
+    "circular_8_green_closeup.png": "95bcb0e5af0789c964d69522cc680a4bee6b52701948d2129dae44390299933a",
+    "circular_8_yellow_closeup.png": "9f047c0f949f33e82e4a2318c5a48e6b69812e5165d08b242097d705b089e395",
+    "circular_8_blue_closeup.png": "5f408c2e716ce6b82f508f8b2aaeb7c416846bda741b928cd6cead7c263f03c2"
+  },
+  "overview_eye_m": [
+    2.2,
+    -0.9,
+    1.9
+  ],
+  "overview_target_m": [
+    0,
+    0,
+    0.3
+  ],
+  "overview_vertical_fov_deg": 40
+}
