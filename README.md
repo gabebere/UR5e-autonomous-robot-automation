@@ -4,6 +4,12 @@ UR5e simulation with Cartesian feedback control, color sorting, and a force-moni
 
 Author: Gabriel Berezovsky. This independent portfolio project has no company affiliation.
 
+Version 1.0 is the completed simulation baseline.
+
+![Sixteen blocks arranged in four stacks on a circular table](docs/figures/circular_16_final_oblique.png)
+
+Final state from a verified simulation run.
+
 ## What works
 
 | Demonstration | Implemented behavior | Current limit |
